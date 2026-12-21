@@ -35,3 +35,20 @@ def is_primary_keyval(keyval: int) -> bool:
             primary_keys.append(command_key)
         return keyval in primary_keys
     return keyval in (Gdk.KEY_Control_L, Gdk.KEY_Control_R)
+
+
+# A shortcut specification is either a single accelerator string or a tuple
+# of accelerators that all trigger the same action.
+ShortcutSpec = str | tuple[str, ...]
+
+
+def iter_accels(spec: ShortcutSpec) -> tuple[str, ...]:
+    """Return every accelerator string in a shortcut specification."""
+    if isinstance(spec, str):
+        return (spec,)
+    return tuple(spec)
+
+
+def display_accel(spec: ShortcutSpec) -> str:
+    """Return the accelerator to show for a shortcut specification."""
+    return iter_accels(spec)[0]

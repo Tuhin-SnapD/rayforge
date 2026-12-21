@@ -24,7 +24,7 @@ from .doceditor.add_tabs_popover import AddTabsPopover
 from .doceditor.job_counter_dialog import JobCounterDialog
 from .doceditor.path_tolerance_dialog import PathToleranceDialog
 from .doceditor.stock_properties_dialog import StockPropertiesDialog
-from .shared.keyboard import PRIMARY_ACCEL
+from .shared.keyboard import PRIMARY_ACCEL, ShortcutSpec, iter_accels
 
 if TYPE_CHECKING:
     from ..core.doc import Doc
@@ -32,7 +32,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-SHORTCUTS = {
+SHORTCUTS: dict[str, ShortcutSpec] = {
     # File
     "win.new": f"{PRIMARY_ACCEL}n",
     "win.open": f"{PRIMARY_ACCEL}o",
@@ -51,7 +51,7 @@ SHORTCUTS = {
     "win.select_all": f"{PRIMARY_ACCEL}a",
     "win.duplicate": f"{PRIMARY_ACCEL}d",
     "win.rename-item": "F2",
-    "win.remove": "Delete",
+    "win.remove": ("Delete", "BackSpace"),
     "win.clear": f"{PRIMARY_ACCEL}<Shift>Delete",
     "win.settings": f"{PRIMARY_ACCEL}comma",
     # View
@@ -801,12 +801,13 @@ class ActionManager:
         """
         Populates the given ShortcutController with all application shortcuts.
         """
-        for action_name, shortcut_str in SHORTCUTS.items():
-            shortcut = Gtk.Shortcut.new(
-                Gtk.ShortcutTrigger.parse_string(shortcut_str),
-                Gtk.NamedAction.new(action_name),
-            )
-            controller.add_shortcut(shortcut)
+        for action_name, spec in SHORTCUTS.items():
+            for accel in iter_accels(spec):
+                shortcut = Gtk.Shortcut.new(
+                    Gtk.ShortcutTrigger.parse_string(accel),
+                    Gtk.NamedAction.new(action_name),
+                )
+                controller.add_shortcut(shortcut)
 
         self._shortcut_controller = controller
         self._update_dynamic_shortcuts()
