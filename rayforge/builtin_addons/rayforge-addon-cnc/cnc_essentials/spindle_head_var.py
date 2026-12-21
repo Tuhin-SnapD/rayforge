@@ -79,6 +79,21 @@ class SpindleHeadVar(ChoiceVar):
             sensitive_when=sensitive_when,
         )
 
+        # The value is stored as a UID while the choices are display names,
+        # so the ChoiceVar validator would reject every valid selection.
+        def _head_validator(val: str | None):
+            if val is None:
+                return
+            if val in self.uid_to_name_map:
+                return
+            if val in self.name_to_uid_map:
+                return
+            raise ValueError(
+                f"Value '{val}' is not a valid choice for '{self.key}'"
+            )
+
+        self.validator = _head_validator
+
     def get_display_for_value(self, value: str | None) -> str | None:
         """Given a UID (value), return the display name."""
         if value is None:
