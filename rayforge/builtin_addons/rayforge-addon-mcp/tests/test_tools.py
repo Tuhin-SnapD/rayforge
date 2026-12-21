@@ -324,3 +324,34 @@ async def test_save_project_writes_a_ryp_file(tool_context, tmp_path):
     assert result["path"].endswith(".ryp")
     assert Path(result["path"]).is_file()
     assert tool_context.editor.is_saved
+
+
+@pytest.mark.asyncio
+async def test_set_step_accepts_the_laser_head_uid(tool_context):
+    """A step stores the head UID, so set_step must accept that UID."""
+    from rayforge.context import get_context
+    from rayforge.machine.models.machine import Laser, Machine
+
+    context = get_context()
+    machine = Machine(context)
+    laser = Laser()
+    machine.heads.clear()
+    machine.add_head(laser)
+    context.machine_mgr.machines.clear()
+    context.machine_mgr.add_machine(machine)
+    context.config.set_machine(machine)
+
+    workflow = tool_context.doc.workflows[0]
+    added = await tool_context.add_step(
+        {"workflow_uid": workflow.uid, "type": "ContourStep"}
+    )
+
+    await tool_context.set_step(
+        {
+            "step_uid": added["uid"],
+            "settings": {"selected_head_uid": laser.uid},
+        }
+    )
+
+    step = tool_context._find_step(added["uid"])
+    assert step.selected_head_uid == laser.uid
