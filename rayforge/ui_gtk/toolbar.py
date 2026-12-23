@@ -228,6 +228,10 @@ class MainToolbar(Gtk.Box):
         # Connect to action registry changes for dynamic toolbar updates
         action_registry.changed.connect(self._on_action_registry_changed)
 
+    def cleanup(self):
+        """Disconnect from the shared action registry."""
+        action_registry.changed.disconnect(self._on_action_registry_changed)
+
     def _on_recalculate_pressed(self, gesture, n_press, x, y):
         self._recalculate_force = bool(
             gesture.get_current_event_state() & Gdk.ModifierType.SHIFT_MASK

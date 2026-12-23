@@ -153,3 +153,21 @@ def test_update_predicated_actions_isolates_failing_predicate(monkeypatch):
 
     _make_manager()._update_predicated_actions()
     assert good.get_enabled() is True
+
+
+def test_release_window_detaches_window_and_drops_actions():
+    registry = ActionRegistry()
+    window = StubWindow()
+    registry.set_window(cast(Gtk.ApplicationWindow, window))
+    action = Gio.SimpleAction.new("release-test-action", None)
+    registry.register(
+        action_name="release-test-action",
+        action=action,
+        addon_name="test",
+    )
+
+    registry.release_window(cast(Gtk.ApplicationWindow, window))
+
+    assert registry.window is None
+    assert registry.get("release-test-action") is None
+    assert len(window.removed) == 1

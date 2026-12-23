@@ -269,6 +269,10 @@ class MainMenu(Gio.Menu):
         # Connect to action registry changes
         action_registry.changed.connect(self._on_action_registry_changed)
 
+    def cleanup(self):
+        """Disconnect from the shared action registry."""
+        action_registry.changed.disconnect(self._on_action_registry_changed)
+
     def _on_action_registry_changed(self, sender):
         """Handle action registry changes by refreshing addon items."""
         self._populate_addon_items()

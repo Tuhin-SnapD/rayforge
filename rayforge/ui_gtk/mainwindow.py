@@ -2039,8 +2039,49 @@ class MainWindow(Adw.ApplicationWindow):
             self._recent_manager_handler_id = 0
         self.source_reload.stop()
 
+    def _disconnect_external_signals(self):
+        context = self.doc_editor.context
+        context.config.changed.disconnect(self.on_config_changed)
+        context.addon_mgr.addon_state_changed.disconnect(
+            self._on_addon_state_changed
+        )
+        context.machine_mgr.machine_added.disconnect(
+            self._update_machines_menu
+        )
+        context.machine_mgr.machine_removed.disconnect(
+            self._update_machines_menu
+        )
+        context.machine_mgr.machine_updated.disconnect(
+            self._update_machines_menu
+        )
+        task_mgr.tasks_updated.disconnect(self.on_running_tasks_changed)
+        self._disconnect_machine_signals()
+        self.doc_editor.notification_requested.disconnect(
+            self._on_editor_notification
+        )
+        self.doc_editor.saved_state_changed.disconnect(
+            self.project_cmd.on_saved_state_changed
+        )
+        self.doc_editor.document_changed.disconnect(self._on_document_changed)
+        doc = self._old_doc
+        if doc is not None:
+            doc.updated.disconnect(self.on_doc_changed)
+            doc.descendant_added.disconnect(self.on_doc_changed)
+            doc.descendant_removed.disconnect(self.on_doc_changed)
+            doc.descendant_updated.disconnect(self.on_doc_changed)
+            doc.descendant_transform_changed.disconnect(
+                self._on_doc_transform_changed
+            )
+            doc.history_manager.changed.disconnect(self.on_history_changed)
+
     def destroy(self):
         self._on_unrealize()
+        self._disconnect_external_signals()
+        self.menu_model.cleanup()
+        self.toolbar.cleanup()
+        self.action_manager.cleanup()
+        action_registry.release_window(self)
+        self.doc_editor.context.theme.unbind(self)
         super().destroy()
 
     def _save_sidebar_width(self) -> bool:
@@ -2093,35 +2134,34 @@ class MainWindow(Adw.ApplicationWindow):
         self._update_actions_and_ui()
         self.apply_theme()
 
+    def _disconnect_machine_signals(self):
+        machine = self._current_machine
+        if not machine:
+            return
+        machine.state_changed.disconnect(self._on_machine_status_changed)
+        machine.connection_status_changed.disconnect(
+            self._on_connection_status_changed
+        )
+        machine.job_finished.disconnect(self._on_job_finished)
+        machine.changed.disconnect(self._update_macros_menu)
+        machine.machine_hours.changed.disconnect(
+            self._on_machine_hours_changed
+        )
+        # The controller signal is sourced directly from the controller
+        # object rather than proxied through the machine. When the active
+        # machine is removed, its controller is torn down before this
+        # handler runs, so accessing ``controller`` would lazily fail
+        # with a ValueError. Skip the disconnect in that case: the
+        # controller (and its signal) is already gone, so there is
+        # nothing left to detach.
+        if machine.has_controller:
+            machine.controller.laser_power_changed.disconnect(
+                self._on_laser_power_changed
+            )
+
     def _on_machine_signals_changed(self, config):
         # Disconnect from the previously active machine, if any
-        if self._current_machine:
-            self._current_machine.state_changed.disconnect(
-                self._on_machine_status_changed
-            )
-            self._current_machine.connection_status_changed.disconnect(
-                self._on_connection_status_changed
-            )
-            self._current_machine.job_finished.disconnect(
-                self._on_job_finished
-            )
-            self._current_machine.changed.disconnect(self._update_macros_menu)
-            self._current_machine.machine_hours.changed.disconnect(
-                self._on_machine_hours_changed
-            )
-            # The controller signal is sourced directly from the controller
-            # object rather than proxied through the machine. When the active
-            # machine is removed, its controller is torn down before this
-            # handler runs, so accessing ``controller`` would lazily fail
-            # with a ValueError. Skip the disconnect in that case: the
-            # controller (and its signal) is already gone, so there is
-            # nothing left to detach.
-            if self._current_machine.has_controller:
-                controller = self._current_machine.controller
-                controller.laser_power_changed.disconnect(
-                    self._on_laser_power_changed
-                )
-
+        self._disconnect_machine_signals()
         self._current_machine = config.machine
 
         # Connect to the new active machine's signals
