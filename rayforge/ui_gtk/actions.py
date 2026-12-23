@@ -222,6 +222,7 @@ class ActionManager:
     def __init__(self, win: "MainWindow"):
         self.win = win
         self.actions: dict[str, Gio.SimpleAction] = {}
+        self._action_handlers: list[tuple[Gio.SimpleAction, int]] = []
         self._shortcut_controller: Gtk.ShortcutController | None = None
         self._layout_shortcuts: list[Gtk.Shortcut] = []
         # A convenient alias to the central controller
@@ -521,9 +522,10 @@ class ActionManager:
                 active_machine.id if active_machine else ""
             ),
         )
-        select_machine_action.connect(
+        handler_id = select_machine_action.connect(
             "activate", self.win.on_machine_selected_by_menu
         )
+        self._action_handlers.append((select_machine_action, handler_id))
         self.win.add_action(select_machine_action)
         self.actions["select-machine"] = select_machine_action
 
@@ -552,7 +554,10 @@ class ActionManager:
             ]
             if name == "pixel-perfect":
                 action = Gio.SimpleAction.new("layout-pixel-perfect", None)
-                action.connect("activate", self.on_layout_pixel_perfect)
+                handler_id = action.connect(
+                    "activate", self.on_layout_pixel_perfect
+                )
+                self._action_handlers.append((action, handler_id))
                 action_registry.register(
                     action_name="layout-pixel-perfect",
                     action=action,
@@ -1071,6 +1076,24 @@ class ActionManager:
         dialog = cls(self.win, self.editor, self.win.surface, items)
         dialog.present()
 
+    def cleanup(self):
+        """Releases actions and signal connections before the window dies."""
+        action_registry.changed.disconnect(self._on_action_registry_changed)
+        self._disconnect_doc_signals()
+        self.win.surface.selection_changed.disconnect(
+            self.update_action_states
+        )
+        self.win.surface.context_changed.disconnect(self.update_action_states)
+        self.editor.document_changed.disconnect(self._on_document_changed)
+        for action, handler_id in self._action_handlers:
+            action.disconnect(handler_id)
+        self._action_handlers.clear()
+        for action_name in self.actions:
+            self.win.remove_action(action_name)
+        self.actions.clear()
+        self._layout_shortcuts.clear()
+        self._shortcut_controller = None
+
     def _add_action(
         self,
         name: str,
@@ -1079,7 +1102,8 @@ class ActionManager:
     ):
         """Helper to create, register, and store a simple Gio.SimpleAction."""
         action = Gio.SimpleAction.new(name, param)
-        action.connect("activate", callback)
+        handler_id = action.connect("activate", callback)
+        self._action_handlers.append((action, handler_id))
         self.win.add_action(action)
         self.actions[name] = action
 
@@ -1091,7 +1115,8 @@ class ActionManager:
         # For stateful actions, we ONLY connect to 'change-state'. The default
         # 'activate' handler for boolean actions will correctly call this for
         # us.
-        action.connect("change-state", callback)
+        handler_id = action.connect("change-state", callback)
+        self._action_handlers.append((action, handler_id))
         self.win.add_action(action)
         self.actions[name] = action
 

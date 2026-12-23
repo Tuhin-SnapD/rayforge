@@ -55,6 +55,17 @@ class ActionRegistry:
         """Set the window to which actions will be added."""
         self._window = window
 
+    def release_window(self, window: Gtk.ApplicationWindow) -> None:
+        """Drops the actions registered for *window* and detaches it."""
+        if self._window is not window:
+            return
+        self._window = None
+        actions = self._actions
+        self._actions = {}
+        self._addon_actions = {}
+        for action_name in actions:
+            window.remove_action(action_name)
+
     @property
     def window(self) -> Gtk.ApplicationWindow | None:
         """Get the window associated with this registry."""

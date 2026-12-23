@@ -45,6 +45,7 @@ class ThemeColorService:
 
     def __init__(self):
         self._widget: Gtk.Widget | None = None
+        self._style_handler_id = 0
         self._machine: Machine | None = None
         self._doc: Doc | None = None
 
@@ -64,8 +65,22 @@ class ThemeColorService:
         """
         if self._widget is widget:
             return
+        if self._widget is not None:
+            self.unbind(self._widget)
         self._widget = widget
-        widget.connect("notify::style", self._on_style_changed)
+        self._style_handler_id = widget.connect(
+            "notify::style", self._on_style_changed
+        )
+        self.mark_dirty()
+
+    def unbind(self, widget: "Gtk.Widget"):
+        """Stop reacting to theme changes on *widget*."""
+        if self._widget is not widget:
+            return
+        if self._style_handler_id:
+            widget.disconnect(self._style_handler_id)
+            self._style_handler_id = 0
+        self._widget = None
         self.mark_dirty()
 
     def set_machine(self, machine: Optional["Machine"]):
