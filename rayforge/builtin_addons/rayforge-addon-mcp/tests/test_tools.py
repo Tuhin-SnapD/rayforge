@@ -9,9 +9,11 @@ import pytest_asyncio
 from mcp_server.protocol import McpProtocol, ToolRegistry
 from mcp_server.tools import ToolContext
 
+from rayforge.context import get_context
 from rayforge.core.group import Group
 from rayforge.core.workpiece import WorkPiece
 from rayforge.doceditor.editor import DocEditor
+from rayforge.machine.models.machine import Laser, Machine
 
 ASSET_DIR = (
     Path(__file__).resolve().parents[4] / "tests" / "doceditor" / "assets"
@@ -329,9 +331,6 @@ async def test_save_project_writes_a_ryp_file(tool_context, tmp_path):
 @pytest.mark.asyncio
 async def test_set_step_accepts_the_laser_head_uid(tool_context):
     """A step stores the head UID, so set_step must accept that UID."""
-    from rayforge.context import get_context
-    from rayforge.machine.models.machine import Laser, Machine
-
     context = get_context()
     machine = Machine(context)
     laser = Laser()

@@ -7,6 +7,7 @@ from .choicevar import ChoiceVar
 from .codevar import CodeVar
 from .flagsvar import FlagsVar
 from .floatvar import FloatVar, SliderFloatVar
+from .headchoicevar import HeadChoiceVar
 from .hostnamevar import HostnameVar
 from .intvar import IntVar, SliderIntVar
 from .labeledchoicevar import LabeledChoiceVar
@@ -32,6 +33,7 @@ __all__ = [
     "CodeVar",
     "FlagsVar",
     "FloatVar",
+    "HeadChoiceVar",
     "HostnameVar",
     "IntVar",
     "LabeledChoiceVar",

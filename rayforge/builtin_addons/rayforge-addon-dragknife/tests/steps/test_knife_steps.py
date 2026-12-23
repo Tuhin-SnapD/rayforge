@@ -3,13 +3,12 @@
 from unittest.mock import MagicMock
 
 import pytest
-from dragknife import knife_head_var
 from dragknife.steps import DragKnifeCutStep, TangentialKnifeCutStep
 from dragknife.steps.knife_cut_step import KnifeCutStep
 from raygeo.ops.types import CommandType
 
 from rayforge.core.capability import MachineCapability
-from rayforge.core.varset import ChoiceVar
+from rayforge.core.varset import ChoiceVar, headchoicevar
 from rayforge.machine.models.knife import (
     DragKnifeHead,
     TangentialKnifeHead,
@@ -117,7 +116,7 @@ class TestDragKnifeCutStep:
         }
 
     def test_recipe_varset_offers_drag_knife_heads(self, context, monkeypatch):
-        monkeypatch.setattr(knife_head_var, "get_context", lambda: context)
+        monkeypatch.setattr(headchoicevar, "get_context", lambda: context)
         head_var = next(
             var
             for var in DragKnifeCutStep.recipe_varset()
@@ -163,7 +162,7 @@ class TestTangentialKnifeCutStep:
     def test_recipe_varset_offers_tangential_knife_heads(
         self, context, monkeypatch
     ):
-        monkeypatch.setattr(knife_head_var, "get_context", lambda: context)
+        monkeypatch.setattr(headchoicevar, "get_context", lambda: context)
         head_var = next(
             var
             for var in TangentialKnifeCutStep.recipe_varset()

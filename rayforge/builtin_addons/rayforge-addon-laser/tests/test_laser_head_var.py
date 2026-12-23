@@ -7,7 +7,7 @@ from laser_essentials.laser_head_var import LaserHeadVar
 
 from rayforge.core.capability import MachineCapability
 
-_CONTEXT_PATH = "laser_essentials.laser_head_var.get_context"
+_CONTEXT_PATH = "rayforge.core.varset.headchoicevar.get_context"
 
 
 def _head(uid, name):

@@ -4,19 +4,12 @@ from collections.abc import Callable
 from gettext import gettext as _
 from typing import Any
 
-from rayforge.context import get_context
 from rayforge.core.capability import MachineCapability
-from rayforge.core.varset import ChoiceVar
+from rayforge.core.varset import HeadChoiceVar
 
 
-class SpindleHeadVar(ChoiceVar):
-    """
-    A special ChoiceVar that dynamically populates its choices with the
-    names of the spindle heads from the currently active machine.
-
-    It also handles the mapping between human-readable names (for the UI)
-    and the UIDs (for data storage).
-    """
+class SpindleHeadVar(HeadChoiceVar):
+    """A HeadChoiceVar restricted to the machine's spindle heads."""
 
     def __init__(
         self,
@@ -47,61 +40,13 @@ class SpindleHeadVar(ChoiceVar):
                             returns True when this var's row should be
                             interactive.
         """
-        self.name_to_uid_map: dict[str, str] = {}
-        self.uid_to_name_map: dict[str, str] = {}
-        head_names: list[str] = []
-
-        active_machine = get_context().machine
-        if active_machine and active_machine.heads:
-            spindle_heads = [
-                h
-                for h in active_machine.heads
-                if h.machine_capability is MachineCapability.MILL
-            ]
-            self.name_to_uid_map = {h.name: h.uid for h in spindle_heads}
-            self.uid_to_name_map = {h.uid: h.name for h in spindle_heads}
-            head_names = sorted(self.name_to_uid_map.keys())
-
-        # The value stored in the Var itself is the UID.
-        # We need to translate the initial name-based value to a UID.
-        initial_value_uid = value
-        if value and value in self.name_to_uid_map:
-            initial_value_uid = self.name_to_uid_map[value]
-
         super().__init__(
             key=key,
             label=label,
-            choices=head_names,
+            capability=MachineCapability.MILL,
             description=description,
             default=default,
-            value=initial_value_uid,
+            value=value,
             visible_when=visible_when,
             sensitive_when=sensitive_when,
         )
-
-        # The value is stored as a UID while the choices are display names,
-        # so the ChoiceVar validator would reject every valid selection.
-        def _head_validator(val: str | None):
-            if val is None:
-                return
-            if val in self.uid_to_name_map:
-                return
-            if val in self.name_to_uid_map:
-                return
-            raise ValueError(
-                f"Value '{val}' is not a valid choice for '{self.key}'"
-            )
-
-        self.validator = _head_validator
-
-    def get_display_for_value(self, value: str | None) -> str | None:
-        """Given a UID (value), return the display name."""
-        if value is None:
-            return None
-        return self.uid_to_name_map.get(value, value)
-
-    def get_value_for_display(self, display: str | None) -> str | None:
-        """Given a display name, return the UID (value)."""
-        if display is None:
-            return None
-        return self.name_to_uid_map.get(display, display)

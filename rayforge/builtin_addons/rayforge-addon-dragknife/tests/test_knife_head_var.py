@@ -7,7 +7,7 @@ from dragknife.knife_head_var import KnifeHeadVar
 
 from rayforge.core.capability import MachineCapability
 
-_CONTEXT_PATH = "dragknife.knife_head_var.get_context"
+_CONTEXT_PATH = "rayforge.core.varset.headchoicevar.get_context"
 
 
 def _head(uid, name, capability=MachineCapability.DRAG_KNIFE):
