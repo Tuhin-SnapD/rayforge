@@ -46,6 +46,7 @@ Auf der Canvas navigieren ohne versehentlich Objekte zu bewegen.
 
 - Klicken und ziehen um zu verschieben
 - Alternativ: <kbd>Leertaste</kbd> mit aktivem Werkzeug gedrückt halten und ziehen
+- Zwei-Finger-Ziehen auf dem Trackpad
 
 ## Zoom-Werkzeug
 
@@ -63,6 +64,7 @@ Auf bestimmte Bereiche deines Designs vergrößern.
 - <kbd>Strg+"-"</kbd>: Verkleinern
 - <kbd>Strg+0</kbd>: Zoom zurücksetzen (an Fenster anpassen)
 - Mausrad: An Cursorposition vergrößern/verkleinern
+- Pinch-Geste auf dem Trackpad
 
 ## Messwerkzeug
 

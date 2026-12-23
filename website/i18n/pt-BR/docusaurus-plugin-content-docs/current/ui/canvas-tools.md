@@ -47,6 +47,7 @@ Navegue pela tela sem mover objetos acidentalmente.
 
 - Clique e arraste para mover a visualização
 - Alternativamente, segure <kbd>espaço</kbd> com qualquer ferramenta ativa e arraste
+- Arraste com dois dedos no touchpad
 
 ## Ferramenta Zoom
 
@@ -64,6 +65,7 @@ Aplique zoom em áreas específicas do seu design.
 - <kbd>ctrl+"-"</kbd>: Diminui zoom
 - <kbd>ctrl+0</kbd>: Reseta zoom (ajustar à janela)
 - Roda do mouse: Aumenta/diminui zoom na posição do cursor
+- Gesto de pinça no touchpad
 
 ## Ferramenta de Medição
 
