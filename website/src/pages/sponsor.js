@@ -23,13 +23,23 @@ import {
 } from '@mdi/js';
 import styles from './sponsor.module.css';
 
-// Shown when the metrics endpoint cannot be reached from the browser.
-// Must stay consistent with the query pinned in the traefik-swarm
+// Last-known values (22 Dec 2026), shown only when the live endpoint cannot
+// be reached from the browser.
+// Downloads: must stay consistent with the query pinned in the traefik-swarm
 // repository, which serves this exact expression without authentication.
-const DOWNLOADS_ESTIMATE = '3,200+';
+const DOWNLOADS_ESTIMATE = '16,000+';
 const DOWNLOADS_URL =
   'https://metrics.barebaric.com/api/v1/query?query='
   + encodeURIComponent('sum(increase(downloads_total[30d]))');
+
+// Visitors (last 30 days) from Umami. The share slug is a public, read-only
+// share of the rayforge.org website limited to the overview; /api/share/<slug>
+// mints a share token that the stats endpoint accepts in x-umami-share-token
+// (with x-umami-share-context). Both endpoints allow any origin.
+const UMAMI_SHARE_SLUG = 'JdJffoBfVE73TTJg';
+const UMAMI_WEBSITE_ID = '4493e023-327b-427c-980f-54a49129c732';
+const UMAMI_API_URL = 'https://analytics.barebaric.com/api';
+const VISITORS_ESTIMATE = '18,000+';
 
 const benefits = [
   {
@@ -193,6 +203,7 @@ const benefits = [
 export default function Sponsor() {
   const [githubStars, setGithubStars] = useState(null);
   const [downloads30d, setDownloads30d] = useState(null);
+  const [visitors30d, setVisitors30d] = useState(null);
 
   useEffect(() => {
     fetch('https://api.github.com/repos/rayforge-org/rayforge')
@@ -216,6 +227,38 @@ export default function Sponsor() {
         );
         if (Number.isFinite(value) && value > 0) {
           setDownloads30d(Math.floor(value));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    const signal = AbortSignal.timeout(15000);
+    fetch(`${UMAMI_API_URL}/share/${UMAMI_SHARE_SLUG}`, { signal })
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject(new Error(res.status)),
+      )
+      .then((share) => {
+        if (!share?.token) {
+          return null;
+        }
+        return fetch(
+          `${UMAMI_API_URL}/websites/${UMAMI_WEBSITE_ID}/stats?period=30d`,
+          {
+            signal,
+            headers: {
+              'x-umami-share-token': share.token,
+              'x-umami-share-context': '1',
+            },
+          },
+        );
+      })
+      .then((res) =>
+        res?.ok ? res.json() : Promise.reject(new Error(res?.status)),
+      )
+      .then((data) => {
+        if (Number.isFinite(data?.visitors) && data.visitors > 0) {
+          setVisitors30d(data.visitors);
         }
       })
       .catch(() => {});
@@ -324,7 +367,11 @@ export default function Sponsor() {
         <section className={styles.statsSection}>
           <div className={styles.statsGrid}>
             <div className={styles.statItem}>
-              <div className={styles.statNumber}>10,000+</div>
+              <div className={styles.statNumber}>
+                {visitors30d !== null
+                  ? visitors30d.toLocaleString()
+                  : VISITORS_ESTIMATE}
+              </div>
               <div className={styles.statLabel}>
                 {translate({
                   id: 'sponsor.stats.views',
