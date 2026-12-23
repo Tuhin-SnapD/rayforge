@@ -4,6 +4,7 @@ from gi.repository import Gdk, Gtk
 
 from ..icons import get_icon
 from .gtk import apply_css
+from .keyboard import display_accel
 
 css = """
 .visibility-overlay {
@@ -173,8 +174,8 @@ class VisibilityOverlay(Gtk.Box):
 
     def _format_tooltip(self, text, action_name):
         if action_name in self._shortcuts:
-            shortcut_str = self._shortcuts[action_name]
-            trigger = Gtk.ShortcutTrigger.parse_string(shortcut_str)
+            accel = display_accel(self._shortcuts[action_name])
+            trigger = Gtk.ShortcutTrigger.parse_string(accel)
             if trigger is None:
                 return text
             display = Gdk.Display.get_default()
