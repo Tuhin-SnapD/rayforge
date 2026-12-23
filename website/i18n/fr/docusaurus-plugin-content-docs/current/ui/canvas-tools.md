@@ -47,6 +47,7 @@ Naviguez sur le canevas sans déplacer accidentellement les objets.
 
 - Cliquez et faites glisser pour panorama
 - Alternativement, maintenez <kbd>espace</kbd> avec n'importe quel outil actif et faites glisser
+- Glissez avec deux doigts sur le pavé tactile
 
 ## Outil Zoom
 
@@ -64,6 +65,7 @@ Zoomer sur des zones spécifiques de votre conception.
 - <kbd>ctrl+"-"</kbd> : Dézoomer
 - <kbd>ctrl+0</kbd> : Réinitialiser le zoom (ajuster à la fenêtre)
 - Molette de souris : Zoomer/dézoomer à la position du curseur
+- Geste de pincement sur le pavé tactile
 
 ## Outil de mesure
 

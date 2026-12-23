@@ -47,6 +47,7 @@ Navega por el lienzo sin mover objetos accidentalmente.
 
 - Clic y arrastrar para desplazar
 - Alternativamente, mantén <kbd>espacio</kbd> con cualquier herramienta activa y arrastra
+- Arrastre con dos dedos en el touchpad
 
 ## Herramienta de Zoom
 
@@ -64,6 +65,7 @@ Acércate a áreas específicas de tu diseño.
 - <kbd>ctrl+"-"</kbd>: Alejar
 - <kbd>ctrl+0</kbd>: Restablecer zoom (ajustar a ventana)
 - Rueda del ratón: Acercar/alejar en la posición del cursor
+- Gesto de pellizco en el touchpad
 
 ## Herramienta de Medición
 
