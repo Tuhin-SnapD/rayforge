@@ -9,9 +9,11 @@ import pytest_asyncio
 from mcp_server.protocol import McpProtocol, ToolRegistry
 from mcp_server.tools import ToolContext
 
+from rayforge.context import get_context
 from rayforge.core.group import Group
 from rayforge.core.workpiece import WorkPiece
 from rayforge.doceditor.editor import DocEditor
+from rayforge.machine.models.machine import Laser, Machine
 
 ASSET_DIR = (
     Path(__file__).resolve().parents[4] / "tests" / "doceditor" / "assets"
@@ -324,3 +326,31 @@ async def test_save_project_writes_a_ryp_file(tool_context, tmp_path):
     assert result["path"].endswith(".ryp")
     assert Path(result["path"]).is_file()
     assert tool_context.editor.is_saved
+
+
+@pytest.mark.asyncio
+async def test_set_step_accepts_the_laser_head_uid(tool_context):
+    """A step stores the head UID, so set_step must accept that UID."""
+    context = get_context()
+    machine = Machine(context)
+    laser = Laser()
+    machine.heads.clear()
+    machine.add_head(laser)
+    context.machine_mgr.machines.clear()
+    context.machine_mgr.add_machine(machine)
+    context.config.set_machine(machine)
+
+    workflow = tool_context.doc.workflows[0]
+    added = await tool_context.add_step(
+        {"workflow_uid": workflow.uid, "type": "ContourStep"}
+    )
+
+    await tool_context.set_step(
+        {
+            "step_uid": added["uid"],
+            "settings": {"selected_head_uid": laser.uid},
+        }
+    )
+
+    step = tool_context._find_step(added["uid"])
+    assert step.selected_head_uid == laser.uid
