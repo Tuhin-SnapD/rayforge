@@ -71,7 +71,7 @@ process_package() {
     find "$src_dir" -name "*.py" | xgettext "${XGETTEXT_ARGS[@]}" "$POT_TMP" -f - 2>/dev/null || true
 
     # Clean up file paths to show relative paths only
-    sed -i "s|#: $src_dir/|#: $pkg_name/|g" "$POT_TMP"
+    sed -i "s|#: $src_dir/|#: $(basename "$src_dir")/|g" "$POT_TMP"
 
     # Compare old and new .pot files
     if [ -f "${POT_FILE}.old" ]; then
@@ -223,6 +223,12 @@ for addon_type in builtin_addons private_addons; do
       fi
       
       src_dir="$addon_dir$pkg_name"
+      if [ ! -d "$src_dir" ]; then
+        frontend_pkg=$(grep -E '^[[:space:]]+frontend:' "$yaml_file" | head -n 1 | sed -E 's/^[^:]+:[[:space:]]*"?([^".]+).*/\1/')
+        if [ -n "$frontend_pkg" ] && [ -d "$addon_dir$frontend_pkg" ]; then
+          src_dir="$addon_dir$frontend_pkg"
+        fi
+      fi
       locale_dir="$addon_dir/locale"
       
       if [ -d "$src_dir" ] && [ -d "$locale_dir" ]; then

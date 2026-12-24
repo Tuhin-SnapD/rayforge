@@ -1,0 +1,312 @@
+# French translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 13:34+0100\n"
+"PO-Revision-Date: 2026-12-12 13:34+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: tool_library/edit_dialog.py
+msgid "Edit Tool"
+msgstr "Modifier l'outil"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Add Tool"
+msgstr "Ajouter un outil"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Cancel"
+msgstr "Annuler"
+
+#: tool_library/edit_dialog.py
+msgid "Save"
+msgstr "Enregistrer"
+
+#: tool_library/edit_dialog.py
+msgid "Add"
+msgstr "Ajouter"
+
+#: tool_library/edit_dialog.py
+msgid "General"
+msgstr "Général"
+
+#: tool_library/edit_dialog.py
+msgid "Identity and coating of the tool."
+msgstr "Identité et revêtement de l'outil."
+
+#: tool_library/edit_dialog.py
+msgid "Name"
+msgstr "Nom"
+
+#: tool_library/edit_dialog.py
+msgid "Label"
+msgstr "Libellé"
+
+#: tool_library/edit_dialog.py
+msgid "Coating (optional)"
+msgstr "Revêtement (facultatif)"
+
+#: tool_library/edit_dialog.py
+msgid "Geometry"
+msgstr "Géométrie"
+
+#: tool_library/edit_dialog.py
+msgid "Cutting shape, tool material, and dimensions."
+msgstr "Forme de coupe, matériau de l'outil et dimensions."
+
+#: tool_library/edit_dialog.py
+msgid "Category"
+msgstr "Catégorie"
+
+#: tool_library/edit_dialog.py
+msgid "Classification used for operation compatibility"
+msgstr "Classification utilisée pour la compatibilité des opérations"
+
+#: tool_library/edit_dialog.py
+msgid "Tool Material"
+msgstr "Matériau de l'outil"
+
+#: tool_library/edit_dialog.py
+msgid "Substrate the tool is made of"
+msgstr "Matériau constitutif de l'outil"
+
+#: tool_library/edit_dialog.py
+msgid "Setup"
+msgstr "Configuration"
+
+#: tool_library/edit_dialog.py
+msgid "Holder protrusion and spindle limits."
+msgstr "Dépassement du porte-outil et limites de broche."
+
+#: tool_library/edit_dialog.py
+msgid "Stickout"
+msgstr "Dépassement"
+
+#: tool_library/edit_dialog.py
+msgid "Protrusion from the holder"
+msgstr "Dépassement hors du porte-outil"
+
+#: tool_library/edit_dialog.py
+msgid "Max RPM"
+msgstr "RPM max."
+
+#: tool_library/edit_dialog.py
+msgid "Spindle speed cap; steps clamp to this"
+msgstr "Plafond de vitesse de broche ; les étapes s'y limitent"
+
+#: tool_library/edit_dialog.py tool_library/tool.py
+msgid "Unnamed Tool"
+msgstr "Outil sans nom"
+
+#: tool_library/tool.py
+msgid "End Mill"
+msgstr "Fraise en bout"
+
+#: tool_library/tool.py
+msgid "Ball Nose"
+msgstr "Fraise boule"
+
+#: tool_library/tool.py
+msgid "Bull Nose"
+msgstr "Fraise à rayon"
+
+#: tool_library/tool.py
+msgid "Chamfer"
+msgstr "Fraise à chanfreiner"
+
+#: tool_library/tool.py
+msgid "Drill"
+msgstr "Foret"
+
+#: tool_library/tool.py
+msgid "Probe"
+msgstr "Palpeur"
+
+#: tool_library/tool.py
+msgid "V-Bit"
+msgstr "Fraise en V"
+
+#: tool_library/tool.py
+msgid "Slitting Saw"
+msgstr "Scie à rainurer"
+
+#: tool_library/tool.py
+msgid "Reamer"
+msgstr "Alésoir"
+
+#: tool_library/tool.py
+msgid "Tap"
+msgstr "Taraud"
+
+#: tool_library/tool.py
+msgid "Thread Mill"
+msgstr "Fraise à fileter"
+
+#: tool_library/tool.py
+msgid "Dovetail"
+msgstr "Fraise queue-d'aronde"
+
+#: tool_library/tool.py
+msgid "Carbide"
+msgstr "Carbure"
+
+#: tool_library/tool.py
+msgid "HSS"
+msgstr "HSS"
+
+#: tool_library/tool.py
+msgid "HSSE"
+msgstr "HSSE"
+
+#: tool_library/tool.py
+msgid "Diamond"
+msgstr "Diamant"
+
+#: tool_library/tool.py
+msgid "CBN"
+msgstr "CBN"
+
+#: tool_library/tool.py
+msgid "Ceramic"
+msgstr "Céramique"
+
+#: tool_library/tool.py
+msgid "Diameter"
+msgstr "Diamètre"
+
+#: tool_library/tool.py
+msgid "Cutting diameter"
+msgstr "Diamètre de coupe"
+
+#: tool_library/tool.py
+msgid "Flute count"
+msgstr "Nombre de dents"
+
+#: tool_library/tool.py
+msgid "Number of cutting flutes"
+msgstr "Nombre de dents coupantes"
+
+#: tool_library/tool.py
+msgid "Cutting edge height"
+msgstr "Hauteur de l'arête de coupe"
+
+#: tool_library/tool.py
+msgid "Length of the cutting flutes"
+msgstr "Longueur des dents coupantes"
+
+#: tool_library/tool.py
+msgid "Shank diameter"
+msgstr "Diamètre de la queue"
+
+#: tool_library/tool.py
+msgid "Holder-side diameter"
+msgstr "Diamètre côté porte-outil"
+
+#: tool_library/tool.py
+msgid "Overall length"
+msgstr "Longueur totale"
+
+#: tool_library/tool.py
+msgid "Total tool length"
+msgstr "Longueur totale de l'outil"
+
+#: tool_library/tool.py
+msgid "Corner radius"
+msgstr "Rayon d'angle"
+
+#: tool_library/tool.py
+msgid "Radius of the cutting-edge corner"
+msgstr "Rayon de l'arête coupante"
+
+#: tool_library/tool.py
+msgid "Tip angle"
+msgstr "Angle de pointe"
+
+#: tool_library/tool.py
+msgid "Half-angle of the tip"
+msgstr "Demi-angle de la pointe"
+
+#: tool_library/tool.py
+msgid "Thread pitch"
+msgstr "Pas de filetage"
+
+#: tool_library/tool.py
+msgid "Distance per thread turn"
+msgstr "Distance par tour de filetage"
+
+#: tool_library/tool.py
+msgid "Blade thickness"
+msgstr "Épaisseur de la lame"
+
+#: tool_library/tool.py
+msgid "Thickness of the saw blade"
+msgstr "Épaisseur de la lame de scie"
+
+#: tool_library/tool.py
+msgid "Arbor diameter"
+msgstr "Diamètre de l'arbre"
+
+#: tool_library/tool.py
+msgid "Mounting hole diameter"
+msgstr "Diamètre du trou de montage"
+
+#: tool_library/tool.py
+msgid "6 mm End Mill"
+msgstr "Fraise en bout de 6 mm"
+
+#: tool_library/tool.py
+msgid "6mm EM"
+msgstr "Fraise 6mm"
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "{category} · ⌀ {diam:g} mm"
+msgstr "{category} · ⌀ {diam:g} mm"
+
+#: tool_library/frontend.py
+msgid "No tools configured."
+msgstr "Aucun outil configuré."
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "Delete '{name}'?"
+msgstr "Supprimer « {name} » ?"
+
+#: tool_library/frontend.py
+msgid "The tool will be permanently removed. This cannot be undone."
+msgstr "L'outil sera définitivement supprimé. Cette action est irréversible."
+
+#: tool_library/frontend.py
+msgid "Delete"
+msgstr "Supprimer"
+
+#: tool_library/frontend.py
+msgid "Tools"
+msgstr "Outils"
+
+#: tool_library/frontend.py
+msgid ""
+"The tool library is experimental and unfinished. It may not offer backward "
+"compatibility."
+msgstr ""
+"La bibliothèque d'outils est expérimentale et inachevée. Elle peut ne pas "
+"offrir de compatibilité descendante."
+
+#: tool_library/frontend.py
+msgid "Tool Library"
+msgstr "Bibliothèque d'outils"
+
+#: tool_library/frontend.py
+msgid "Cutting tools for CNC machining."
+msgstr "Outils de coupe pour l'usinage CNC."

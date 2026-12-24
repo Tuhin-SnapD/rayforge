@@ -1,0 +1,96 @@
+# Spanish translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-15 00:50+0200\n"
+"PO-Revision-Date: 2026-10-15 00:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: image_editing/ops.py
+msgid "Invert"
+msgstr "Invertir"
+
+#: image_editing/ops.py
+msgid "Brightness and Contrast"
+msgstr "Brillo y contraste"
+
+#: image_editing/ops.py image_editing/adjust_dialog.py
+msgid "Sharpen"
+msgstr "Enfocar"
+
+#: image_editing/frontend.py
+msgid "Invert Image"
+msgstr "Invertir imagen"
+
+#: image_editing/frontend.py
+msgid "Adjust Image..."
+msgstr "Ajustar imagen..."
+
+#: image_editing/adjust_dialog.py
+msgid "Adjust Image"
+msgstr "Ajustar imagen"
+
+#: image_editing/adjust_dialog.py
+msgid "_Reset"
+msgstr "_Restablecer"
+
+#: image_editing/adjust_dialog.py
+msgid "_Apply"
+msgstr "_Aplicar"
+
+#: image_editing/adjust_dialog.py
+msgid "Brightness"
+msgstr "Brillo"
+
+#: image_editing/adjust_dialog.py
+msgid "Lighten or darken the image"
+msgstr "Aclarar u oscurecer la imagen"
+
+#: image_editing/adjust_dialog.py
+msgid "Contrast"
+msgstr "Contraste"
+
+#: image_editing/adjust_dialog.py
+msgid "Spread or compress the tones around mid-gray"
+msgstr "Expandir o comprimir los tonos alrededor del gris medio"
+
+#: image_editing/adjust_dialog.py
+msgid "Gamma"
+msgstr "Gamma"
+
+#: image_editing/adjust_dialog.py
+msgid "Values above 1 lighten the midtones, below 1 darken them"
+msgstr ""
+"Los valores superiores a 1 aclaran los medios tonos; los inferiores a 1 los "
+"oscurecen"
+
+#: image_editing/adjust_dialog.py
+msgid "Strength of the unsharp mask, in percent"
+msgstr "Intensidad de la máscara de enfoque, en porcentaje"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpen Radius"
+msgstr "Radio de enfoque"
+
+#: image_editing/adjust_dialog.py
+msgid "Size of the details that get sharpened"
+msgstr "Tamaño de los detalles que se enfocan"
+
+#: image_editing/adjust_dialog.py
+msgid "Tone"
+msgstr "Tono"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpness"
+msgstr "Nitidez"

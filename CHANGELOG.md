@@ -5,14 +5,15 @@ All notable changes to Rayforge will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## UNRELEASED
+## 1.15.0-beta6
 
 ### Added
 
 - Rayforge Cloud: a built-in, disabled-by-default add-on with hosted
-  services, enabled under Settings → Addons. The first request issues
-  a free API key automatically, and a licence key on the Rayforge
-  Cloud settings page raises the assistant and depth map limits
+  services (assistant, depth map and issue reporting), enabled under
+  Settings → Addons. The first request issues a free API key
+  automatically, and a licence key on the Rayforge Cloud settings page
+  raises the assistant and depth map limits
 - Assistant: `Tools → Ask Rayforge...`, or the **Assistant** tab in
   the bottom panel, answers questions about Rayforge with streaming
   Markdown, collapsible thinking steps and a usage footer; answers can
@@ -26,9 +27,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   result keeps the source's size and is added beside it in one undo
   step
 - Issue reports: `Help → Report an Issue...` opens a GitHub issue with
-  your version and debug archive attached, plus the description you
-  enter and, optionally, your email, notes and the current project.
+  the title and description you enter, your version and debug archive
+  attached, and optionally your email, notes and the current project.
   The dialog shows progress and links the created issue
+- MCP Server: `Settings → MCP Server` sets the bind address and port.
+  Saving restarts the endpoint in place, so a client reconnects at the
+  new URL without restarting Rayforge
+- Canvas: trackpad pinch zooms and two-finger scrolling pans the view
+- Devices: a built-in profile for the Atomstack A5 Pro+ (thanks to
+  @IoriOikawa)
 
 ### Changed
 
@@ -37,13 +44,67 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   is entered
 - Add-ons: enabling an add-on that carries a privacy notice now asks
   for consent first
+- Dependencies: raygeo 2.9.8 replaces 2.9.3. The upgrade stops DXF
+  drawings without a unit being read as metres, keeps rotary
+  axis-replacement jobs at the right feed and splits scaled arcs into
+  chords, makes GRBL deliver the final progress update, recovers
+  OctoPrint sessions after a server restart and reports poll timeouts
+  as connection errors, and stops xTool jobs from ending early on a
+  failed status poll
 
 ### Fixed
 
+- Window: the main window can shrink to fit narrow screens. Toolbar
+  actions that do not fit fold into an overflow menu, and the sidebar
+  shrinks to a minimum width and restores its saved width when space
+  returns; split-button rows in the overflow menu offer every choice
 - Import: steps are named after their operation and layer (Contour
   Inside), so a step no longer repeats the name of the part beneath
   it; a color split uses the operation and color (Contour #ff0000),
   and names no longer depend on the UI language
+- Import: DXF drawings without a declared unit import in millimetres
+  instead of metres, so they keep their real size instead of being
+  scaled to fit the work area (#1016, raygeo 2.9.8)
+- Import: DXF auto-join tolerance is computed in physical units, so
+  inch drawings join the same gaps as identical millimetre files
+  instead of bridging gaps 25 times wider (discussion #1004)
+- Drivers: stopping a job that the driver ends gracefully, such as on
+  the xTool Wi-Fi driver, is reported as cancelled instead of
+  completed, and the stopped job bills only its elapsed time instead
+  of the full estimate (#717)
+- Devices: the xTool D1 Pro profile uses a top-left origin and emits
+  line segments instead of arcs
+- Camera: wide-angle lens correction keeps the full frame instead of
+  magnifying the image and cropping the bed edges, origin and
+  alignment points; existing calibrations and alignments keep working
+- Camera: lens correction leaves pixels beyond the distortion model's
+  one-to-one radius empty instead of mirroring and squashing them
+  into a tiny image
+- Rotary: the feed scales with the transformed distance of
+  axis-replacement moves, and scaled arcs are split into chords, so a
+  job runs at the set surface speed and follows the drawn path
+  (raygeo 2.9.6)
+- OctoPrint: the session reconnects after a server restart, poll
+  timeouts are reported as connection errors instead of staying
+  silently connected, and a job that ends normally is no longer
+  reported as failed (raygeo 2.9.4–2.9.6)
+- GRBL: a job stays active until the final acknowledgement is
+  processed, so the last progress update is not dropped (raygeo 2.9.5)
+- xTool: a single failed status poll no longer ends a running job
+  (raygeo 2.9.5)
+- MCP: setting a step or applying a recipe accepts the stored laser,
+  spindle or drag-knife head UID instead of rejecting a valid
+  selection
+- Keyboard: the Delete key on Mac keyboards (BackSpace) removes the
+  selected item in the document tree and on the canvas (#1013)
+- Markdown: nested `:::details` sections render correctly in machine
+  notes, add-on descriptions and assistant answers
+- Windows: the installer ignores itself in the running-instance check
+  by process ID, so an update installer no longer blocks on its own
+  process
+- Add-ons: only add-ons hosted under the Rayforge GitHub organization
+  are marked official, so a registry entry can no longer grant
+  official status to a third-party add-on
 - AI: chat is only routed to a chat-capable provider, so an image-only
   cloud provider is no longer used as the chat endpoint
 

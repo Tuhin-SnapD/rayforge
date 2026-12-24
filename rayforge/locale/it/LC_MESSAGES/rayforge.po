@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Rayforge\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:36+0100\n"
+"POT-Creation-Date: 2026-12-24 01:27+0100\n"
 "PO-Revision-Date: 2026-12-04 09:51+0100\n"
 "Last-Translator: \n"
 "Language-Team: Italian\n"
@@ -8335,6 +8335,10 @@ msgstr "_Brucia con il raggio"
 #: rayforge/ui_gtk/shared/preferences_group.py
 msgid "No parameters"
 msgstr "Nessun parametro"
+
+#: rayforge/ui_gtk/shared/overflow_bar.py
+msgid "More toolbar actions"
+msgstr "Altre azioni della barra degli strumenti"
 
 #: rayforge/ui_gtk/shared/splitbutton.py
 msgid "Show all options"

@@ -1,0 +1,309 @@
+# Hindi translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 13:34+0100\n"
+"PO-Revision-Date: 2026-12-12 13:34+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: tool_library/edit_dialog.py
+msgid "Edit Tool"
+msgstr "टूल संपादित करें"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Add Tool"
+msgstr "टूल जोड़ें"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: tool_library/edit_dialog.py
+msgid "Save"
+msgstr "सहेजें"
+
+#: tool_library/edit_dialog.py
+msgid "Add"
+msgstr "जोड़ें"
+
+#: tool_library/edit_dialog.py
+msgid "General"
+msgstr "सामान्य"
+
+#: tool_library/edit_dialog.py
+msgid "Identity and coating of the tool."
+msgstr "टूल की पहचान और कोटिंग।"
+
+#: tool_library/edit_dialog.py
+msgid "Name"
+msgstr "नाम"
+
+#: tool_library/edit_dialog.py
+msgid "Label"
+msgstr "लेबल"
+
+#: tool_library/edit_dialog.py
+msgid "Coating (optional)"
+msgstr "कोटिंग (वैकल्पिक)"
+
+#: tool_library/edit_dialog.py
+msgid "Geometry"
+msgstr "ज्यामिति"
+
+#: tool_library/edit_dialog.py
+msgid "Cutting shape, tool material, and dimensions."
+msgstr "काटने का आकार, टूल मटीरियल और आयाम।"
+
+#: tool_library/edit_dialog.py
+msgid "Category"
+msgstr "श्रेणी"
+
+#: tool_library/edit_dialog.py
+msgid "Classification used for operation compatibility"
+msgstr "ऑपरेशन संगतता के लिए उपयोग किया गया वर्गीकरण"
+
+#: tool_library/edit_dialog.py
+msgid "Tool Material"
+msgstr "टूल मटीरियल"
+
+#: tool_library/edit_dialog.py
+msgid "Substrate the tool is made of"
+msgstr "वह पदार्थ जिससे टूल बना है"
+
+#: tool_library/edit_dialog.py
+msgid "Setup"
+msgstr "सेटअप"
+
+#: tool_library/edit_dialog.py
+msgid "Holder protrusion and spindle limits."
+msgstr "होल्डर से आगे निकलाव और स्पिंडल सीमाएँ।"
+
+#: tool_library/edit_dialog.py
+msgid "Stickout"
+msgstr "स्टिकआउट"
+
+#: tool_library/edit_dialog.py
+msgid "Protrusion from the holder"
+msgstr "होल्डर से आगे निकलाव"
+
+#: tool_library/edit_dialog.py
+msgid "Max RPM"
+msgstr "अधिकतम RPM"
+
+#: tool_library/edit_dialog.py
+msgid "Spindle speed cap; steps clamp to this"
+msgstr "स्पिंडल गति की सीमा; चरण इसे सीमित करते हैं"
+
+#: tool_library/edit_dialog.py tool_library/tool.py
+msgid "Unnamed Tool"
+msgstr "बिना नाम का टूल"
+
+#: tool_library/tool.py
+msgid "End Mill"
+msgstr "एंड मिल"
+
+#: tool_library/tool.py
+msgid "Ball Nose"
+msgstr "बॉल नोज़"
+
+#: tool_library/tool.py
+msgid "Bull Nose"
+msgstr "बुल नोज़"
+
+#: tool_library/tool.py
+msgid "Chamfer"
+msgstr "चैम्फर"
+
+#: tool_library/tool.py
+msgid "Drill"
+msgstr "ड्रिल"
+
+#: tool_library/tool.py
+msgid "Probe"
+msgstr "प्रोब"
+
+#: tool_library/tool.py
+msgid "V-Bit"
+msgstr "V-बिट"
+
+#: tool_library/tool.py
+msgid "Slitting Saw"
+msgstr "स्लिटिंग सॉ"
+
+#: tool_library/tool.py
+msgid "Reamer"
+msgstr "रीमर"
+
+#: tool_library/tool.py
+msgid "Tap"
+msgstr "टैप"
+
+#: tool_library/tool.py
+msgid "Thread Mill"
+msgstr "थ्रेड मिल"
+
+#: tool_library/tool.py
+msgid "Dovetail"
+msgstr "डोवटेल"
+
+#: tool_library/tool.py
+msgid "Carbide"
+msgstr "कार्बाइड"
+
+#: tool_library/tool.py
+msgid "HSS"
+msgstr "HSS"
+
+#: tool_library/tool.py
+msgid "HSSE"
+msgstr "HSSE"
+
+#: tool_library/tool.py
+msgid "Diamond"
+msgstr "डायमंड"
+
+#: tool_library/tool.py
+msgid "CBN"
+msgstr "CBN"
+
+#: tool_library/tool.py
+msgid "Ceramic"
+msgstr "सिरेमिक"
+
+#: tool_library/tool.py
+msgid "Diameter"
+msgstr "व्यास"
+
+#: tool_library/tool.py
+msgid "Cutting diameter"
+msgstr "काटने का व्यास"
+
+#: tool_library/tool.py
+msgid "Flute count"
+msgstr "फ़्लूट की संख्या"
+
+#: tool_library/tool.py
+msgid "Number of cutting flutes"
+msgstr "काटने वाले फ़्ल्यूट की संख्या"
+
+#: tool_library/tool.py
+msgid "Cutting edge height"
+msgstr "कटिंग एज की ऊँचाई"
+
+#: tool_library/tool.py
+msgid "Length of the cutting flutes"
+msgstr "कटिंग फ़्ल्यूट की लंबाई"
+
+#: tool_library/tool.py
+msgid "Shank diameter"
+msgstr "शैंक व्यास"
+
+#: tool_library/tool.py
+msgid "Holder-side diameter"
+msgstr "होल्डर की ओर का व्यास"
+
+#: tool_library/tool.py
+msgid "Overall length"
+msgstr "कुल लंबाई"
+
+#: tool_library/tool.py
+msgid "Total tool length"
+msgstr "टूल की कुल लंबाई"
+
+#: tool_library/tool.py
+msgid "Corner radius"
+msgstr "कोने की त्रिज्या"
+
+#: tool_library/tool.py
+msgid "Radius of the cutting-edge corner"
+msgstr "कटिंग एज के कोने की त्रिज्या"
+
+#: tool_library/tool.py
+msgid "Tip angle"
+msgstr "टिप कोण"
+
+#: tool_library/tool.py
+msgid "Half-angle of the tip"
+msgstr "टिप का आधा कोण"
+
+#: tool_library/tool.py
+msgid "Thread pitch"
+msgstr "थ्रेड पिच"
+
+#: tool_library/tool.py
+msgid "Distance per thread turn"
+msgstr "प्रति थ्रेड चक्कर दूरी"
+
+#: tool_library/tool.py
+msgid "Blade thickness"
+msgstr "ब्लेड मोटाई"
+
+#: tool_library/tool.py
+msgid "Thickness of the saw blade"
+msgstr "आरी के ब्लेड की मोटाई"
+
+#: tool_library/tool.py
+msgid "Arbor diameter"
+msgstr "आर्बर व्यास"
+
+#: tool_library/tool.py
+msgid "Mounting hole diameter"
+msgstr "माउंटिंग छेद का व्यास"
+
+#: tool_library/tool.py
+msgid "6 mm End Mill"
+msgstr "6 मिमी एंड मिल"
+
+#: tool_library/tool.py
+msgid "6mm EM"
+msgstr "6mm एंड मिल"
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "{category} · ⌀ {diam:g} mm"
+msgstr "{category} · ⌀ {diam:g} mm"
+
+#: tool_library/frontend.py
+msgid "No tools configured."
+msgstr "कोई टूल कॉन्फ़िगर नहीं किया गया।"
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "Delete '{name}'?"
+msgstr "'{name}' हटाएँ?"
+
+#: tool_library/frontend.py
+msgid "The tool will be permanently removed. This cannot be undone."
+msgstr "टूल को स्थायी रूप से हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।"
+
+#: tool_library/frontend.py
+msgid "Delete"
+msgstr "हटाएँ"
+
+#: tool_library/frontend.py
+msgid "Tools"
+msgstr "उपकरण"
+
+#: tool_library/frontend.py
+msgid ""
+"The tool library is experimental and unfinished. It may not offer backward "
+"compatibility."
+msgstr "टूल लाइब्रेरी प्रयोगात्मक और अधूरी है। यह पिछड़ी संगतता प्रदान नहीं कर सकती।"
+
+#: tool_library/frontend.py
+msgid "Tool Library"
+msgstr "टूल लाइब्रेरी"
+
+#: tool_library/frontend.py
+msgid "Cutting tools for CNC machining."
+msgstr "CNC मशीनिंग के लिए कटिंग टूल।"

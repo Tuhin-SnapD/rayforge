@@ -1,0 +1,246 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 23:12+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: cnc_essentials/widgets/pages/profile_inner_page.py
+#: cnc_essentials/widgets/pages/profile_outer_page.py
+msgid "Profiling"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/profile_inner_page.py
+msgid "Cut the interior profile of the workpiece."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/profile_outer_page.py
+msgid "Cut the exterior profile of the workpiece."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/toroidal_clear_page.py
+msgid "Clearing"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/toroidal_clear_page.py
+msgid "Clear a pocket with concentric passes."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+#: cnc_essentials/spindle_head_var.py
+msgid "Spindle"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Spindle head, speed, tool geometry, and cooling."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Depth"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Cut depth, depth per pass, and safe height."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Feed"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Cutting, plunging, and travel feed rates."
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Change Spindle"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "CNC"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/adaptive_clear_page.py
+msgid "Adaptive Clearing"
+msgstr ""
+
+#: cnc_essentials/widgets/pages/adaptive_clear_page.py
+msgid "Rough out a pocket with adaptive passes."
+msgstr ""
+
+#: cnc_essentials/steps/toroidal_clear_step.py
+msgid "Toroidal Clear"
+msgstr ""
+
+#: cnc_essentials/steps/toroidal_clear_step.py
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Step Over"
+msgstr ""
+
+#: cnc_essentials/steps/helix_plunge_step.py
+msgid "Helix Plunge"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid ""
+"Spindle head used for this step; the machine's first spindle is used when "
+"unset"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Cooling"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Off"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Flood"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Mist"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Coolant delivered to the workpiece while cutting"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Spindle RPM"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Tool Diameter"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Diameter of the cutting tool"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Target Depth"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Final depth of the cut (negative is downward)"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Depth per Pass"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Depth removed by each pass"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Safe Z Height"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Height to retract between moves"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Plunge Rate"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Vertical feed rate"
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid ""
+"Spindle head, spindle speed, tool geometry, depth, and feed rates for this "
+"operation."
+msgstr ""
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Step Settings"
+msgstr ""
+
+#: cnc_essentials/steps/slot_step.py
+msgid "Slot"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+msgid "Profile Outer"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Lateral step-over between passes"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Step Length"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Forward step length"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Wall Margin"
+msgstr ""
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Extra clearance from the pocket wall"
+msgstr ""
+
+#: cnc_essentials/steps/ramp_entry_step.py
+msgid "Ramp Entry"
+msgstr ""
+
+#: cnc_essentials/steps/profile_inner_step.py
+msgid "Profile Inner"
+msgstr ""
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Adaptive Clear"
+msgstr ""
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Max Deflection"
+msgstr ""
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Max steering deflection per step (degrees)"
+msgstr ""
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Area Tolerance"
+msgstr ""
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Stopping tolerance in mm²"
+msgstr ""
+
+#: cnc_essentials/steps/flat_spiral_step.py
+msgid "Flat Spiral"
+msgstr ""

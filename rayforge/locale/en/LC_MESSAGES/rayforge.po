@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:36+0100\n"
+"POT-Creation-Date: 2026-12-24 01:27+0100\n"
 "PO-Revision-Date: 2025-07-13 11:49+0200\n"
 "Last-Translator: Samuel <knipknap@gmail.com>\n"
 "Language-Team: English\n"
@@ -7864,6 +7864,10 @@ msgstr ""
 
 #: rayforge/ui_gtk/shared/preferences_group.py
 msgid "No parameters"
+msgstr ""
+
+#: rayforge/ui_gtk/shared/overflow_bar.py
+msgid "More toolbar actions"
 msgstr ""
 
 #: rayforge/ui_gtk/shared/splitbutton.py

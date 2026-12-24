@@ -1,0 +1,131 @@
+# Portuguese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 13:07+0100\n"
+"PO-Revision-Date: 2026-11-29 13:07+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: barcodes/commands.py barcodes/frontend.py
+msgid "Add Barcode"
+msgstr "Adicionar código de barras"
+
+#: barcodes/commands.py barcodes/frontend.py
+msgid "Add Barcode Asset"
+msgstr "Adicionar recurso de código de barras"
+
+#: barcodes/commands.py
+msgid "Change Barcode"
+msgstr "Alterar código de barras"
+
+#: barcodes/property_provider.py
+msgid "QR Code"
+msgstr "Código QR"
+
+#: barcodes/property_provider.py
+msgid "Code 128"
+msgstr "Code 128"
+
+#: barcodes/property_provider.py
+msgid "EAN-13"
+msgstr "EAN-13"
+
+#: barcodes/property_provider.py
+msgid "Low (7 %)"
+msgstr "Baixa (7 %)"
+
+#: barcodes/property_provider.py
+msgid "Medium (15 %)"
+msgstr "Média (15 %)"
+
+#: barcodes/property_provider.py
+msgid "Quartile (25 %)"
+msgstr "Quartil (25 %)"
+
+#: barcodes/property_provider.py
+msgid "High (30 %)"
+msgstr "Alta (30 %)"
+
+#: barcodes/property_provider.py barcodes/asset.py
+msgid "Barcode"
+msgstr "Código de barras"
+
+#: barcodes/property_provider.py
+msgid "Name"
+msgstr "Nome"
+
+#: barcodes/property_provider.py
+msgid "Content"
+msgstr "Conteúdo"
+
+#: barcodes/property_provider.py
+msgid "Type"
+msgstr "Tipo"
+
+#: barcodes/property_provider.py
+msgid "Error Correction"
+msgstr "Correção de erros"
+
+#: barcodes/property_provider.py
+msgid "Module Size"
+msgstr "Tamanho do módulo"
+
+#: barcodes/property_provider.py
+msgid "Width of the narrowest bar or one QR square"
+msgstr "Largura da barra mais estreita ou de um quadrado QR"
+
+#: barcodes/property_provider.py
+msgid "Bar Height"
+msgstr "Altura da barra"
+
+#: barcodes/property_provider.py
+msgid "Height of the bars"
+msgstr "Altura das barras"
+
+#: barcodes/property_provider.py
+msgid "Quiet Zone"
+msgstr "Zona de silêncio"
+
+#: barcodes/property_provider.py
+msgid "Dark border around an inverted code, in modules"
+msgstr "Borda escura ao redor de um código invertido, em módulos"
+
+#: barcodes/property_provider.py
+msgid "Show Text"
+msgstr "Mostrar texto"
+
+#: barcodes/property_provider.py
+msgid "Print the content under the bars"
+msgstr "Imprimir o conteúdo abaixo das barras"
+
+#: barcodes/property_provider.py
+msgid "Invert"
+msgstr "Inverter"
+
+#: barcodes/property_provider.py
+msgid "Engrave the light parts, for dark material"
+msgstr "Gravar as partes claras, para material escuro"
+
+#: barcodes/property_provider.py
+#, python-brace-format
+msgid "Templates work here too, e.g. SN-{counter:04d}"
+msgstr "Os modelos também funcionam aqui, p. ex. SN-{counter:04d}"
+
+#: barcodes/asset.py
+msgid "The content could not be resolved"
+msgstr "Não foi possível resolver o conteúdo"
+
+#: barcodes/frontend.py
+msgid "Add Barcode Instance"
+msgstr "Adicionar instância de código de barras"

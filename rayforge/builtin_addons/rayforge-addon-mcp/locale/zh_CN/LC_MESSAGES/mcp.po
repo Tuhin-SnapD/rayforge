@@ -1,0 +1,86 @@
+# Chinese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 11:03+0100\n"
+"PO-Revision-Date: 2026-12-12 11:03+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: mcp_server/settings_page.py
+msgid "MCP Server"
+msgstr "MCP 服务器"
+
+#: mcp_server/settings_page.py
+msgid "Server"
+msgstr "服务器"
+
+#: mcp_server/settings_page.py
+msgid ""
+"The address and port the MCP endpoint listens on while the addon is enabled."
+msgstr "启用此附加组件时 MCP 端点侦听的地址和端口。"
+
+#: mcp_server/settings_page.py
+msgid "Bind Address"
+msgstr "绑定地址"
+
+#: mcp_server/settings_page.py
+msgid "Port"
+msgstr "端口"
+
+#: mcp_server/settings_page.py
+msgid "TCP port of the MCP endpoint"
+msgstr "MCP 端点的 TCP 端口"
+
+#: mcp_server/settings_page.py
+msgid "Endpoint"
+msgstr "端点"
+
+#: mcp_server/settings_page.py
+msgid "Network access"
+msgstr "网络访问"
+
+#: mcp_server/settings_page.py
+msgid ""
+"Any computer that can reach this address can read and edit the open document."
+msgstr "任何能访问此地址的计算机都可以读取和编辑打开的文档。"
+
+#: mcp_server/settings_page.py
+msgid "Save"
+msgstr "保存"
+
+#: mcp_server/settings_page.py
+msgid "Restarts the endpoint with the new address."
+msgstr "以新地址重新启动端点。"
+
+#: mcp_server/settings_page.py
+msgid "Status"
+msgstr "状态"
+
+#: mcp_server/settings_page.py
+msgid "Enter a bind address, such as 127.0.0.1."
+msgstr "输入绑定地址，例如 127.0.0.1。"
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Could not save the settings: {error}"
+msgstr "无法保存设置：{error}"
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Could not start the server: {error}"
+msgstr "无法启动服务器：{error}"
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Listening on {url}"
+msgstr "正在侦听 {url}"

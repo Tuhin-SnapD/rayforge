@@ -1,0 +1,313 @@
+# Ukrainian translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 13:34+0100\n"
+"PO-Revision-Date: 2026-12-12 13:34+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: tool_library/edit_dialog.py
+msgid "Edit Tool"
+msgstr "Редагувати інструмент"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Add Tool"
+msgstr "Додати інструмент"
+
+#: tool_library/edit_dialog.py tool_library/frontend.py
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: tool_library/edit_dialog.py
+msgid "Save"
+msgstr "Зберегти"
+
+#: tool_library/edit_dialog.py
+msgid "Add"
+msgstr "Додати"
+
+#: tool_library/edit_dialog.py
+msgid "General"
+msgstr "Загальні"
+
+#: tool_library/edit_dialog.py
+msgid "Identity and coating of the tool."
+msgstr "Назва та покриття інструменту."
+
+#: tool_library/edit_dialog.py
+msgid "Name"
+msgstr "Назва"
+
+#: tool_library/edit_dialog.py
+msgid "Label"
+msgstr "Мітка"
+
+#: tool_library/edit_dialog.py
+msgid "Coating (optional)"
+msgstr "Покриття (необов'язково)"
+
+#: tool_library/edit_dialog.py
+msgid "Geometry"
+msgstr "Геометрія"
+
+#: tool_library/edit_dialog.py
+msgid "Cutting shape, tool material, and dimensions."
+msgstr "Форма різання, матеріал інструменту та розміри."
+
+#: tool_library/edit_dialog.py
+msgid "Category"
+msgstr "Категорія"
+
+#: tool_library/edit_dialog.py
+msgid "Classification used for operation compatibility"
+msgstr "Класифікація для сумісності з операціями"
+
+#: tool_library/edit_dialog.py
+msgid "Tool Material"
+msgstr "Матеріал інструменту"
+
+#: tool_library/edit_dialog.py
+msgid "Substrate the tool is made of"
+msgstr "Матеріал, з якого зроблено інструмент"
+
+#: tool_library/edit_dialog.py
+msgid "Setup"
+msgstr "Налаштування"
+
+#: tool_library/edit_dialog.py
+msgid "Holder protrusion and spindle limits."
+msgstr "Виступ із затискача та обмеження шпинделя."
+
+#: tool_library/edit_dialog.py
+msgid "Stickout"
+msgstr "Виступ"
+
+#: tool_library/edit_dialog.py
+msgid "Protrusion from the holder"
+msgstr "Виступ від затискача"
+
+#: tool_library/edit_dialog.py
+msgid "Max RPM"
+msgstr "Макс. об/хв"
+
+#: tool_library/edit_dialog.py
+msgid "Spindle speed cap; steps clamp to this"
+msgstr "Обмеження швидкості шпинделя; кроки обмежуються ним"
+
+#: tool_library/edit_dialog.py tool_library/tool.py
+msgid "Unnamed Tool"
+msgstr "Інструмент без назви"
+
+#: tool_library/tool.py
+msgid "End Mill"
+msgstr "Кінцева фреза"
+
+#: tool_library/tool.py
+msgid "Ball Nose"
+msgstr "Кульова фреза"
+
+#: tool_library/tool.py
+msgid "Bull Nose"
+msgstr "Радіусна фреза"
+
+#: tool_library/tool.py
+msgid "Chamfer"
+msgstr "Фасківна фреза"
+
+#: tool_library/tool.py
+msgid "Drill"
+msgstr "Свердло"
+
+#: tool_library/tool.py
+msgid "Probe"
+msgstr "Зонд"
+
+#: tool_library/tool.py
+msgid "V-Bit"
+msgstr "V-фреза"
+
+#: tool_library/tool.py
+msgid "Slitting Saw"
+msgstr "Дискова пилка"
+
+#: tool_library/tool.py
+msgid "Reamer"
+msgstr "Розгортка"
+
+#: tool_library/tool.py
+msgid "Tap"
+msgstr "Мітчик"
+
+#: tool_library/tool.py
+msgid "Thread Mill"
+msgstr "Різьбова фреза"
+
+#: tool_library/tool.py
+msgid "Dovetail"
+msgstr "Ластівчаста фреза"
+
+#: tool_library/tool.py
+msgid "Carbide"
+msgstr "Твердий сплав"
+
+#: tool_library/tool.py
+msgid "HSS"
+msgstr "HSS"
+
+#: tool_library/tool.py
+msgid "HSSE"
+msgstr "HSSE"
+
+#: tool_library/tool.py
+msgid "Diamond"
+msgstr "Алмаз"
+
+#: tool_library/tool.py
+msgid "CBN"
+msgstr "CBN"
+
+#: tool_library/tool.py
+msgid "Ceramic"
+msgstr "Кераміка"
+
+#: tool_library/tool.py
+msgid "Diameter"
+msgstr "Діаметр"
+
+#: tool_library/tool.py
+msgid "Cutting diameter"
+msgstr "Діаметр різання"
+
+#: tool_library/tool.py
+msgid "Flute count"
+msgstr "Кількість зубів"
+
+#: tool_library/tool.py
+msgid "Number of cutting flutes"
+msgstr "Кількість різальних зубів"
+
+#: tool_library/tool.py
+msgid "Cutting edge height"
+msgstr "Висота різальної кромки"
+
+#: tool_library/tool.py
+msgid "Length of the cutting flutes"
+msgstr "Довжина різальних зубів"
+
+#: tool_library/tool.py
+msgid "Shank diameter"
+msgstr "Діаметр хвостовика"
+
+#: tool_library/tool.py
+msgid "Holder-side diameter"
+msgstr "Діаметр з боку затискача"
+
+#: tool_library/tool.py
+msgid "Overall length"
+msgstr "Загальна довжина"
+
+#: tool_library/tool.py
+msgid "Total tool length"
+msgstr "Загальна довжина інструменту"
+
+#: tool_library/tool.py
+msgid "Corner radius"
+msgstr "Радіус кута"
+
+#: tool_library/tool.py
+msgid "Radius of the cutting-edge corner"
+msgstr "Радіус кута різальної кромки"
+
+#: tool_library/tool.py
+msgid "Tip angle"
+msgstr "Кут вістря"
+
+#: tool_library/tool.py
+msgid "Half-angle of the tip"
+msgstr "Половина кута вістря"
+
+#: tool_library/tool.py
+msgid "Thread pitch"
+msgstr "Крок різьби"
+
+#: tool_library/tool.py
+msgid "Distance per thread turn"
+msgstr "Відстань на один оберт різьби"
+
+#: tool_library/tool.py
+msgid "Blade thickness"
+msgstr "Товщина полотна"
+
+#: tool_library/tool.py
+msgid "Thickness of the saw blade"
+msgstr "Товщина дискового полотна"
+
+#: tool_library/tool.py
+msgid "Arbor diameter"
+msgstr "Діаметр оправки"
+
+#: tool_library/tool.py
+msgid "Mounting hole diameter"
+msgstr "Діаметр монтажного отвору"
+
+#: tool_library/tool.py
+msgid "6 mm End Mill"
+msgstr "Кінцева фреза 6 мм"
+
+#: tool_library/tool.py
+msgid "6mm EM"
+msgstr "Фреза 6мм"
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "{category} · ⌀ {diam:g} mm"
+msgstr "{category} · ⌀ {diam:g} mm"
+
+#: tool_library/frontend.py
+msgid "No tools configured."
+msgstr "Інструменти не налаштовані."
+
+#: tool_library/frontend.py
+#, python-brace-format
+msgid "Delete '{name}'?"
+msgstr "Видалити '{name}'?"
+
+#: tool_library/frontend.py
+msgid "The tool will be permanently removed. This cannot be undone."
+msgstr "Інструмент буде остаточно видалено. Цю дію неможливо скасувати."
+
+#: tool_library/frontend.py
+msgid "Delete"
+msgstr "Видалити"
+
+#: tool_library/frontend.py
+msgid "Tools"
+msgstr "Інструменти"
+
+#: tool_library/frontend.py
+msgid ""
+"The tool library is experimental and unfinished. It may not offer backward "
+"compatibility."
+msgstr ""
+"Бібліотека інструментів експериментальна й незавершена. Вона може не "
+"забезпечувати зворотну сумісність."
+
+#: tool_library/frontend.py
+msgid "Tool Library"
+msgstr "Бібліотека інструментів"
+
+#: tool_library/frontend.py
+msgid "Cutting tools for CNC machining."
+msgstr "Різальні інструменти для обробки на ЧПК."

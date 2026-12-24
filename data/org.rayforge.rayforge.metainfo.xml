@@ -94,6 +94,71 @@
   </screenshots>
 
   <releases>
+    <release version="1.15.0~beta6" date="2026-12-24">
+      <description>
+        <p>Rayforge Cloud with an assistant, depth maps and issue
+        reporting, add-on licence tiers, trackpad pinch zoom and pan,
+        MCP server settings, and fixes for drivers, camera lens
+        correction, DXF import and job stop outcomes</p>
+        <p>New Features:</p>
+        <ul>
+          <li>Rayforge Cloud: a built-in, disabled-by-default add-on
+          with hosted services. The first request issues a free API
+          key automatically, and a licence key raises the assistant
+          and depth map limits</li>
+          <li>Assistant: Tools → Ask Rayforge... or the Assistant tab
+          in the bottom panel answers questions with streaming
+          Markdown, thinking steps, a usage footer and stop and clear
+          controls</li>
+          <li>Depth map: Tools → Generate Depth Map... turns an image
+          into a grayscale height map for variable-power engraving,
+          with a preview and relief, invert, strength and resolution
+          settings</li>
+          <li>Issue reports: Help → Report an Issue... opens a GitHub
+          issue with the title and description you enter, your version
+          and debug archive, and optionally the current project</li>
+          <li>MCP Server: Settings → MCP Server sets the bind address
+          and port; saving restarts the endpoint in place</li>
+          <li>Canvas: trackpad pinch zooms and two-finger scrolling
+          pans the view</li>
+          <li>Devices: Atomstack A5 Pro+ profile</li>
+        </ul>
+        <p>Changes:</p>
+        <ul>
+          <li>Add-ons: an add-on with licence tiers loads in its free
+          tier without a key, and enabling an add-on with a privacy
+          notice asks for consent first</li>
+          <li>Dependencies: raygeo 2.9.8 replaces 2.9.3, fixing DXF
+          unit handling, rotary feed scaling and scaled arcs, GRBL job
+          completion, OctoPrint reconnects and timeouts, and xTool
+          jobs ending on a failed status poll</li>
+        </ul>
+        <p>Bug Fixes:</p>
+        <ul>
+          <li>Window: the main window fits narrow screens by folding
+          toolbar actions into an overflow menu and letting the
+          sidebar shrink while keeping its width</li>
+          <li>Import: step names combine operation and layer, DXF
+          drawings without a unit import in millimetres, and inch
+          drawings join the same physical gaps as millimetre
+          drawings</li>
+          <li>Drivers: a stopped job reports cancelled and bills
+          elapsed time instead of the full estimate; xTool D1 Pro uses
+          a top-left origin and no arcs; OctoPrint recovers after a
+          server restart; GRBL keeps the final progress update; xTool
+          jobs no longer end on one failed poll</li>
+          <li>Camera: lens correction keeps the full frame and no
+          longer mirrors border pixels</li>
+          <li>MCP: selecting a laser, spindle or drag-knife head by
+          UID is accepted, and the server endpoint is configurable</li>
+          <li>UI: the Mac delete key removes items, nested Markdown
+          details render correctly, and the Windows installer ignores
+          itself in the running-instance check</li>
+          <li>Add-ons: only add-ons hosted under the Rayforge GitHub
+          organization are marked official</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.15.0~beta5" date="2026-12-10">
       <description>
         <p>Native Epilog support, a built-in MCP server, workflow run

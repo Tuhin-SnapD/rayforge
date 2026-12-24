@@ -1,0 +1,93 @@
+# Hindi translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-15 00:50+0200\n"
+"PO-Revision-Date: 2026-10-15 00:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: image_editing/ops.py
+msgid "Invert"
+msgstr "उलटें"
+
+#: image_editing/ops.py
+msgid "Brightness and Contrast"
+msgstr "चमक और कंट्रास्ट"
+
+#: image_editing/ops.py image_editing/adjust_dialog.py
+msgid "Sharpen"
+msgstr "शार्पन"
+
+#: image_editing/frontend.py
+msgid "Invert Image"
+msgstr "छवि उलटें"
+
+#: image_editing/frontend.py
+msgid "Adjust Image..."
+msgstr "छवि समायोजित करें..."
+
+#: image_editing/adjust_dialog.py
+msgid "Adjust Image"
+msgstr "छवि समायोजित करें"
+
+#: image_editing/adjust_dialog.py
+msgid "_Reset"
+msgstr "_रीसेट करें"
+
+#: image_editing/adjust_dialog.py
+msgid "_Apply"
+msgstr "_लागू करें"
+
+#: image_editing/adjust_dialog.py
+msgid "Brightness"
+msgstr "चमक"
+
+#: image_editing/adjust_dialog.py
+msgid "Lighten or darken the image"
+msgstr "छवि को हल्का या गहरा करें"
+
+#: image_editing/adjust_dialog.py
+msgid "Contrast"
+msgstr "कंट्रास्ट"
+
+#: image_editing/adjust_dialog.py
+msgid "Spread or compress the tones around mid-gray"
+msgstr "मध्य-ग्रे के आसपास टोन फैलाएँ या सिकोड़ें"
+
+#: image_editing/adjust_dialog.py
+msgid "Gamma"
+msgstr "गामा"
+
+#: image_editing/adjust_dialog.py
+msgid "Values above 1 lighten the midtones, below 1 darken them"
+msgstr "1 से अधिक मान मध्यटोन को हल्का करते हैं, 1 से कम उन्हें गहरा करते हैं"
+
+#: image_editing/adjust_dialog.py
+msgid "Strength of the unsharp mask, in percent"
+msgstr "अनशार्प मास्क की तीव्रता, प्रतिशत में"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpen Radius"
+msgstr "शार्पन त्रिज्या"
+
+#: image_editing/adjust_dialog.py
+msgid "Size of the details that get sharpened"
+msgstr "शार्पन किए जाने वाले विवरणों का आकार"
+
+#: image_editing/adjust_dialog.py
+msgid "Tone"
+msgstr "टोन"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpness"
+msgstr "शार्पनेस"

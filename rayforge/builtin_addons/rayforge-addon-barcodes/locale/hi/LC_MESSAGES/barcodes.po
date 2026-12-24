@@ -1,0 +1,130 @@
+# Hindi translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 13:07+0100\n"
+"PO-Revision-Date: 2026-11-29 13:07+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: barcodes/commands.py barcodes/frontend.py
+msgid "Add Barcode"
+msgstr "बारकोड जोड़ें"
+
+#: barcodes/commands.py barcodes/frontend.py
+msgid "Add Barcode Asset"
+msgstr "बारकोड एसेट जोड़ें"
+
+#: barcodes/commands.py
+msgid "Change Barcode"
+msgstr "बारकोड बदलें"
+
+#: barcodes/property_provider.py
+msgid "QR Code"
+msgstr "QR कोड"
+
+#: barcodes/property_provider.py
+msgid "Code 128"
+msgstr "Code 128"
+
+#: barcodes/property_provider.py
+msgid "EAN-13"
+msgstr "EAN-13"
+
+#: barcodes/property_provider.py
+msgid "Low (7 %)"
+msgstr "निम्न (7 %)"
+
+#: barcodes/property_provider.py
+msgid "Medium (15 %)"
+msgstr "मध्यम (15 %)"
+
+#: barcodes/property_provider.py
+msgid "Quartile (25 %)"
+msgstr "क्वार्टाइल (25 %)"
+
+#: barcodes/property_provider.py
+msgid "High (30 %)"
+msgstr "उच्च (30 %)"
+
+#: barcodes/property_provider.py barcodes/asset.py
+msgid "Barcode"
+msgstr "बारकोड"
+
+#: barcodes/property_provider.py
+msgid "Name"
+msgstr "नाम"
+
+#: barcodes/property_provider.py
+msgid "Content"
+msgstr "सामग्री"
+
+#: barcodes/property_provider.py
+msgid "Type"
+msgstr "प्रकार"
+
+#: barcodes/property_provider.py
+msgid "Error Correction"
+msgstr "त्रुटि सुधार"
+
+#: barcodes/property_provider.py
+msgid "Module Size"
+msgstr "मॉड्यूल आकार"
+
+#: barcodes/property_provider.py
+msgid "Width of the narrowest bar or one QR square"
+msgstr "सबसे पतली पट्टी या एक QR वर्ग की चौड़ाई"
+
+#: barcodes/property_provider.py
+msgid "Bar Height"
+msgstr "बार ऊँचाई"
+
+#: barcodes/property_provider.py
+msgid "Height of the bars"
+msgstr "पट्टियों की ऊँचाई"
+
+#: barcodes/property_provider.py
+msgid "Quiet Zone"
+msgstr "शांत क्षेत्र"
+
+#: barcodes/property_provider.py
+msgid "Dark border around an inverted code, in modules"
+msgstr "इनवर्ट किए गए कोड के चारों ओर गहरा किनारा, मॉड्यूल में"
+
+#: barcodes/property_provider.py
+msgid "Show Text"
+msgstr "टेक्स्ट दिखाएँ"
+
+#: barcodes/property_provider.py
+msgid "Print the content under the bars"
+msgstr "पट्टियों के नीचे सामग्री प्रिंट करें"
+
+#: barcodes/property_provider.py
+msgid "Invert"
+msgstr "उलटें"
+
+#: barcodes/property_provider.py
+msgid "Engrave the light parts, for dark material"
+msgstr "हल्के भागों को उत्कीर्ण करें, गहरे मटीरियल के लिए"
+
+#: barcodes/property_provider.py
+#, python-brace-format
+msgid "Templates work here too, e.g. SN-{counter:04d}"
+msgstr "टेम्पलेट यहाँ भी काम करते हैं, जैसे SN-{counter:04d}"
+
+#: barcodes/asset.py
+msgid "The content could not be resolved"
+msgstr "सामग्री हल नहीं की जा सकी"
+
+#: barcodes/frontend.py
+msgid "Add Barcode Instance"
+msgstr "बारकोड इंस्टेंस जोड़ें"

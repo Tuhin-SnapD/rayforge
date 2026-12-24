@@ -1,0 +1,247 @@
+# Hindi translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-23 23:12+0100\n"
+"PO-Revision-Date: 2026-12-23 23:12+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: cnc_essentials/widgets/pages/profile_inner_page.py
+#: cnc_essentials/widgets/pages/profile_outer_page.py
+msgid "Profiling"
+msgstr "प्रोफ़ाइलिंग"
+
+#: cnc_essentials/widgets/pages/profile_inner_page.py
+msgid "Cut the interior profile of the workpiece."
+msgstr "वर्कपीस की आंतरिक प्रोफ़ाइल काटें।"
+
+#: cnc_essentials/widgets/pages/profile_outer_page.py
+msgid "Cut the exterior profile of the workpiece."
+msgstr "वर्कपीस की बाहरी प्रोफ़ाइल काटें।"
+
+#: cnc_essentials/widgets/pages/toroidal_clear_page.py
+msgid "Clearing"
+msgstr "क्लियरिंग"
+
+#: cnc_essentials/widgets/pages/toroidal_clear_page.py
+msgid "Clear a pocket with concentric passes."
+msgstr "संकेंद्रित पास से पॉकेट साफ़ करें।"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+#: cnc_essentials/spindle_head_var.py
+msgid "Spindle"
+msgstr "स्पिंडल"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Spindle head, speed, tool geometry, and cooling."
+msgstr "स्पिंडल हेड, गति, टूल ज्यामिति और कूलिंग।"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Depth"
+msgstr "गहराई"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Cut depth, depth per pass, and safe height."
+msgstr "कट गहराई, प्रति पास गहराई और सुरक्षित ऊँचाई।"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Feed"
+msgstr "फ़ीड"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Cutting, plunging, and travel feed rates."
+msgstr "कटाई, प्लंज और ट्रैवल फ़ीड दरें।"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+msgid "Change Spindle"
+msgstr "स्पिंडल बदलें"
+
+#: cnc_essentials/widgets/pages/cnc_step_page.py
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "CNC"
+msgstr "CNC"
+
+#: cnc_essentials/widgets/pages/adaptive_clear_page.py
+msgid "Adaptive Clearing"
+msgstr "अनुकूली क्लियरिंग"
+
+#: cnc_essentials/widgets/pages/adaptive_clear_page.py
+msgid "Rough out a pocket with adaptive passes."
+msgstr "अनुकूली पास से पॉकेट को रफ़ करें।"
+
+#: cnc_essentials/steps/toroidal_clear_step.py
+msgid "Toroidal Clear"
+msgstr "टोरॉइडल क्लियरिंग"
+
+#: cnc_essentials/steps/toroidal_clear_step.py
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Step Over"
+msgstr "स्टेप ओवर"
+
+#: cnc_essentials/steps/helix_plunge_step.py
+msgid "Helix Plunge"
+msgstr "हेलिक्स प्लंज"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid ""
+"Spindle head used for this step; the machine's first spindle is used when "
+"unset"
+msgstr ""
+"इस चरण के लिए उपयोग किया गया स्पिंडल हेड; सेट न होने पर मशीन का पहला स्पिंडल उपयोग "
+"होता है"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Cooling"
+msgstr "कूलिंग"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Off"
+msgstr "बंद"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Flood"
+msgstr "फ़्लड"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Mist"
+msgstr "मिस्ट"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Coolant delivered to the workpiece while cutting"
+msgstr "कटाई के दौरान वर्कपीस को दिया जाने वाला कूलेंट"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Spindle RPM"
+msgstr "स्पिंडल RPM"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Tool Diameter"
+msgstr "टूल व्यास"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Diameter of the cutting tool"
+msgstr "काटने वाले औज़ार का व्यास"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Target Depth"
+msgstr "लक्ष्य गहराई"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Final depth of the cut (negative is downward)"
+msgstr "कट की अंतिम गहराई (ऋणात्मक नीचे की ओर है)"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Depth per Pass"
+msgstr "प्रति पास गहराई"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Depth removed by each pass"
+msgstr "प्रत्येक पास द्वारा हटाई गई गहराई"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Safe Z Height"
+msgstr "सुरक्षित Z ऊँचाई"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Height to retract between moves"
+msgstr "मूव के बीच पीछे हटने की ऊँचाई"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Plunge Rate"
+msgstr "प्लंज दर"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Vertical feed rate"
+msgstr "ऊर्ध्वाधर फ़ीड दर"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid ""
+"Spindle head, spindle speed, tool geometry, depth, and feed rates for this "
+"operation."
+msgstr "इस ऑपरेशन के लिए स्पिंडल हेड, स्पिंडल गति, टूल ज्यामिति, गहराई और फ़ीड दरें।"
+
+#: cnc_essentials/steps/cnc_assembler_step.py
+msgid "Step Settings"
+msgstr "स्टेप सेटिंग्स"
+
+#: cnc_essentials/steps/slot_step.py
+msgid "Slot"
+msgstr "स्लॉट"
+
+#: cnc_essentials/steps/profile_outer_step.py
+msgid "Profile Outer"
+msgstr "बाहरी प्रोफ़ाइल"
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Lateral step-over between passes"
+msgstr "पासों के बीच पार्श्व स्टेप-ओवर"
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Step Length"
+msgstr "स्टेप लंबाई"
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Forward step length"
+msgstr "आगे की ओर स्टेप लंबाई"
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Wall Margin"
+msgstr "दीवार मार्जिन"
+
+#: cnc_essentials/steps/profile_outer_step.py
+#: cnc_essentials/steps/profile_inner_step.py
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Extra clearance from the pocket wall"
+msgstr "पॉकेट की दीवार से अतिरिक्त क्लीयरेंस"
+
+#: cnc_essentials/steps/ramp_entry_step.py
+msgid "Ramp Entry"
+msgstr "रैंप प्रवेश"
+
+#: cnc_essentials/steps/profile_inner_step.py
+msgid "Profile Inner"
+msgstr "आंतरिक प्रोफ़ाइल"
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Adaptive Clear"
+msgstr "अनुकूली क्लियर"
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Max Deflection"
+msgstr "अधिकतम विक्षेप"
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Max steering deflection per step (degrees)"
+msgstr "प्रति स्टेप अधिकतम स्टीयरिंग विक्षेप (डिग्री)"
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Area Tolerance"
+msgstr "क्षेत्र सहनशीलता"
+
+#: cnc_essentials/steps/adaptive_clearing_step.py
+msgid "Stopping tolerance in mm²"
+msgstr "रुकने की सहनशीलता mm² में"
+
+#: cnc_essentials/steps/flat_spiral_step.py
+msgid "Flat Spiral"
+msgstr "सपाट सर्पिल"

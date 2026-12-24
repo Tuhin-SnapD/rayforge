@@ -1,0 +1,91 @@
+# German translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-12 11:03+0100\n"
+"PO-Revision-Date: 2026-12-12 11:03+0100\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: mcp_server/settings_page.py
+msgid "MCP Server"
+msgstr "MCP-Server"
+
+#: mcp_server/settings_page.py
+msgid "Server"
+msgstr "Server"
+
+#: mcp_server/settings_page.py
+msgid ""
+"The address and port the MCP endpoint listens on while the addon is enabled."
+msgstr ""
+"Die Adresse und der Port, auf denen der MCP-Endpunkt lauscht, während das "
+"Addon aktiviert ist."
+
+#: mcp_server/settings_page.py
+msgid "Bind Address"
+msgstr "Bind-Adresse"
+
+#: mcp_server/settings_page.py
+msgid "Port"
+msgstr "Port"
+
+#: mcp_server/settings_page.py
+msgid "TCP port of the MCP endpoint"
+msgstr "TCP-Port des MCP-Endpunkts"
+
+#: mcp_server/settings_page.py
+msgid "Endpoint"
+msgstr "Endpunkt"
+
+#: mcp_server/settings_page.py
+msgid "Network access"
+msgstr "Netzwerkzugriff"
+
+#: mcp_server/settings_page.py
+msgid ""
+"Any computer that can reach this address can read and edit the open document."
+msgstr ""
+"Jeder Computer, der diese Adresse erreicht, kann das geöffnete Dokument "
+"lesen und bearbeiten."
+
+#: mcp_server/settings_page.py
+msgid "Save"
+msgstr "Speichern"
+
+#: mcp_server/settings_page.py
+msgid "Restarts the endpoint with the new address."
+msgstr "Startet den Endpunkt mit der neuen Adresse neu."
+
+#: mcp_server/settings_page.py
+msgid "Status"
+msgstr "Status"
+
+#: mcp_server/settings_page.py
+msgid "Enter a bind address, such as 127.0.0.1."
+msgstr "Gib eine Bind-Adresse ein, z. B. 127.0.0.1."
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Could not save the settings: {error}"
+msgstr "Einstellungen konnten nicht gespeichert werden: {error}"
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Could not start the server: {error}"
+msgstr "Server konnte nicht gestartet werden: {error}"
+
+#: mcp_server/settings_page.py
+#, python-brace-format
+msgid "Listening on {url}"
+msgstr "Lauscht auf {url}"

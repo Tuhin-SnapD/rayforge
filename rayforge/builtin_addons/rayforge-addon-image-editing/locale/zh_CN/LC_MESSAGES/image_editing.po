@@ -1,0 +1,93 @@
+# Chinese translations for PACKAGE package.
+# Copyright (C) 2026 THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-15 00:50+0200\n"
+"PO-Revision-Date: 2026-10-15 00:50+0200\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: image_editing/ops.py
+msgid "Invert"
+msgstr "反转"
+
+#: image_editing/ops.py
+msgid "Brightness and Contrast"
+msgstr "亮度与对比度"
+
+#: image_editing/ops.py image_editing/adjust_dialog.py
+msgid "Sharpen"
+msgstr "锐化"
+
+#: image_editing/frontend.py
+msgid "Invert Image"
+msgstr "反转图像"
+
+#: image_editing/frontend.py
+msgid "Adjust Image..."
+msgstr "调整图像..."
+
+#: image_editing/adjust_dialog.py
+msgid "Adjust Image"
+msgstr "调整图像"
+
+#: image_editing/adjust_dialog.py
+msgid "_Reset"
+msgstr "_重置"
+
+#: image_editing/adjust_dialog.py
+msgid "_Apply"
+msgstr "_应用"
+
+#: image_editing/adjust_dialog.py
+msgid "Brightness"
+msgstr "亮度"
+
+#: image_editing/adjust_dialog.py
+msgid "Lighten or darken the image"
+msgstr "调亮或调暗图像"
+
+#: image_editing/adjust_dialog.py
+msgid "Contrast"
+msgstr "对比度"
+
+#: image_editing/adjust_dialog.py
+msgid "Spread or compress the tones around mid-gray"
+msgstr "围绕中灰扩展或压缩色调"
+
+#: image_editing/adjust_dialog.py
+msgid "Gamma"
+msgstr "伽马"
+
+#: image_editing/adjust_dialog.py
+msgid "Values above 1 lighten the midtones, below 1 darken them"
+msgstr "大于 1 的值调亮中间调，小于 1 的值调暗中间调"
+
+#: image_editing/adjust_dialog.py
+msgid "Strength of the unsharp mask, in percent"
+msgstr "反锐化掩模的强度，以百分比计"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpen Radius"
+msgstr "锐化半径"
+
+#: image_editing/adjust_dialog.py
+msgid "Size of the details that get sharpened"
+msgstr "被锐化的细节大小"
+
+#: image_editing/adjust_dialog.py
+msgid "Tone"
+msgstr "色调"
+
+#: image_editing/adjust_dialog.py
+msgid "Sharpness"
+msgstr "锐度"
