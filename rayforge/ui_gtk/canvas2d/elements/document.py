@@ -39,6 +39,9 @@ class DocumentElement(CanvasElement):
             **kwargs,
         )
         self.data: Doc = doc
+        # The parts each step targeted at the last sync, so a part that a
+        # step stops targeting has its rendered toolpath cleared.
+        self._step_targets: dict[str, set[str]] = {}
         self.data.updated.connect(self.sync_with_model)
         self.data.descendant_added.connect(self.sync_with_model)
         self.data.descendant_removed.connect(self.sync_with_model)
@@ -199,6 +202,7 @@ class DocumentElement(CanvasElement):
                 # Instruct all workpiece views to clear the surface.
                 for wp_view in workpiece_views:
                     wp_view.clear_ops_surface(removed_step_uid)
+                self._step_targets.pop(removed_step_uid, None)
                 elem.remove()
 
         # Add StepElements for new steps.
@@ -216,6 +220,22 @@ class DocumentElement(CanvasElement):
                 canvas=self.canvas,
             )
             self.add(step_elem)
+
+        # A part that a step no longer targets keeps the toolpath it was
+        # rendered with until that step's cache is cleared, so it stayed
+        # on the canvas as a stale overlay. Clear the surface of every
+        # part a step dropped; a step that only gained parts needs
+        # nothing, since those parts have no surface for it yet.
+        for step in model_steps:
+            targets = set(step.target_uids)
+            previous = self._step_targets.get(step.uid)
+            self._step_targets[step.uid] = targets
+            if previous is None:
+                continue
+            for uid in previous - targets:
+                for wp_view in workpiece_views:
+                    if wp_view.data.uid == uid:
+                        wp_view.clear_ops_surface(step.uid)
 
         # After all children are added/removed, ensure every StepElement
         # broadcasts its current visibility to every WorkPieceElement. This
