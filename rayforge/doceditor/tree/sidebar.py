@@ -31,7 +31,7 @@ if TYPE_CHECKING:
     from ...doceditor.editor import DocEditor
 
 
-class Sidebar(Gtk.Box):
+class Sidebar(Gtk.Widget):
     """The document tree with stock, parts, setups, and operations.
 
     Model edits go through the editor's undoable commands; the current
@@ -42,7 +42,9 @@ class Sidebar(Gtk.Box):
     _NATURAL_WIDTH = 240
 
     def __init__(self, editor: DocEditor):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        super().__init__()
+        self._container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._container.set_parent(self)
         self.editor = editor
         self.item_selected = Signal()
         self.item_hovered = Signal()
@@ -63,7 +65,7 @@ class Sidebar(Gtk.Box):
         self.connect("notify::parent", self._on_parent_changed)
 
         self.tree = DocumentTree()
-        self.append(self.tree)
+        self._container.append(self.tree)
 
         self.tree.add_requested.connect(self._on_section_add_requested)
         self.tree.selection_changed.connect(self._on_selection_changed)
@@ -117,14 +119,37 @@ class Sidebar(Gtk.Box):
             self._on_setup_delete_requested
         )
 
+    def do_get_request_mode(self):
+        return self._container.get_request_mode()
+
     def do_measure(self, orientation, for_size):
-        minimum, natural, min_baseline, nat_baseline = super().do_measure(
+        minimum, natural, min_baseline, nat_baseline = self._container.measure(
             orientation, for_size
         )
         if orientation == Gtk.Orientation.HORIZONTAL:
-            minimum = min(minimum, self._MIN_WIDTH)
+            minimum = max(minimum, self._MIN_WIDTH)
             natural = max(natural, self._NATURAL_WIDTH)
         return minimum, natural, min_baseline, nat_baseline
+
+    def do_size_allocate(self, width, height, baseline):
+        self._container.allocate(width, height, baseline, None)
+
+    def do_snapshot(self, snapshot):
+        self.snapshot_child(self._container, snapshot)
+
+    def do_dispose(self):
+        if self._container.get_parent() is not None:
+            self._container.unparent()
+
+    @property
+    def desired_width(self) -> int:
+        """The width the user wants, even while the paned squeezes it."""
+        return self._desired_width
+
+    def set_desired_width(self, width: int):
+        """Remember the width to restore when space becomes available."""
+        if width > 0:
+            self._desired_width = width
 
     def _on_parent_changed(self, *_args):
         parent = self.get_parent()
@@ -167,10 +192,10 @@ class Sidebar(Gtk.Box):
         if (
             wanted > 0
             and max_position is not None
-            and paned.get_position() < wanted
-            and max_position >= wanted
+            and max_position > 0
+            and paned.get_position() < min(wanted, max_position)
         ):
-            paned.set_position(wanted)
+            paned.set_position(min(wanted, max_position))
 
     # ── Document ──────────────────────────────────────────────────
 

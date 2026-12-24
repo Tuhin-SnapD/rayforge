@@ -1,7 +1,7 @@
 """A horizontal container that moves items that do not fit into a menu."""
 
-from collections.abc import Callable
-from dataclasses import dataclass
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
 from gettext import gettext as _
 
 from gi.repository import Graphene, Gsk, Gtk
@@ -21,6 +21,8 @@ class OverflowItem:
     callback: Callable[[], None] | None = None
     is_separator: bool = False
     label_source: Gtk.Widget | None = None
+    choices: Sequence[tuple[str, str, str]] | None = None
+    rows: list[Gtk.ListBoxRow] = field(default_factory=list)
     row: Gtk.ListBoxRow | None = None
     row_label: Gtk.Label | None = None
     row_button: Gtk.Button | None = None
@@ -50,7 +52,14 @@ class OverflowBar(Gtk.Widget):
         self._overflow_list = Gtk.ListBox()
         self._overflow_list.set_selection_mode(Gtk.SelectionMode.NONE)
         self._overflow_list.add_css_class("popover-list")
-        self.overflow_popover.set_child(self._overflow_list)
+        self._overflow_scroll = Gtk.ScrolledWindow()
+        self._overflow_scroll.set_policy(
+            Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC
+        )
+        self._overflow_scroll.set_max_content_height(420)
+        self._overflow_scroll.set_propagate_natural_height(True)
+        self._overflow_scroll.set_child(self._overflow_list)
+        self.overflow_popover.set_child(self._overflow_scroll)
 
         self.overflow_button = Gtk.MenuButton(
             child=get_icon("open-menu-symbolic"),
@@ -72,6 +81,7 @@ class OverflowBar(Gtk.Widget):
         callback: Callable[[], None] | None = None,
         is_separator: bool = False,
         label_source: Gtk.Widget | None = None,
+        choices: Sequence[tuple[str, str, str]] | None = None,
     ):
         child.set_parent(self)
         if is_separator:
@@ -85,9 +95,11 @@ class OverflowBar(Gtk.Widget):
             callback=callback,
             is_separator=is_separator,
             label_source=label_source,
+            choices=choices,
         )
         if not is_separator and (
-            label is not None
+            choices is not None
+            or label is not None
             or icon_name is not None
             or action_name is not None
             or callback is not None
@@ -97,32 +109,81 @@ class OverflowBar(Gtk.Widget):
         self._items.append(item)
         self.queue_resize()
 
-    def _create_row(self, item: OverflowItem):
+    def _append_row(
+        self,
+        item: OverflowItem,
+        *,
+        label: str | None = None,
+        icon_name: str | None = None,
+        action_name: str | None = None,
+        callback: Callable[[], None] | None = None,
+    ) -> tuple[Gtk.ListBoxRow, Gtk.Label, Gtk.Button]:
         row = Gtk.ListBoxRow()
         button = Gtk.Button()
         button.set_has_frame(False)
         content = Gtk.Box(spacing=6)
-        if item.icon_name:
-            content.append(get_icon(item.icon_name))
-        row_label = Gtk.Label()
+        if icon_name:
+            content.append(get_icon(icon_name))
+        row_label = Gtk.Label(label=label or "")
         row_label.set_halign(Gtk.Align.START)
         content.append(row_label)
         button.set_child(content)
-        if item.action_name:
-            button.set_action_name(item.action_name)
-        if item.callback:
+        if action_name:
+            button.set_action_name(action_name)
+        if callback:
             button.connect(
                 "clicked",
-                lambda _button, callback=item.callback: callback(),
+                lambda _button, cb=callback: cb(),
             )
         button.connect("clicked", self._on_row_clicked)
         row.set_child(button)
         row.set_visible(False)
         self._overflow_list.append(row)
+        item.rows.append(row)
+        return row, row_label, button
+
+    def _create_row(self, item: OverflowItem):
+        if item.choices is not None:
+            for label, icon_name, action_name in item.choices:
+                self._append_row(
+                    item,
+                    label=label,
+                    icon_name=icon_name,
+                    action_name=action_name,
+                )
+            return
+        row, row_label, button = self._append_row(
+            item,
+            icon_name=item.icon_name,
+            action_name=item.action_name,
+            callback=item.callback,
+        )
         item.row = row
         item.row_label = row_label
         item.row_button = button
         self._sync_row_label(item)
+
+    def set_choices(
+        self,
+        widget: Gtk.Widget,
+        choices: Sequence[tuple[str, str, str]],
+    ):
+        """Replaces the overflow rows for a widget with new choices."""
+        item = next((it for it in self._items if it.widget is widget), None)
+        if item is None:
+            return
+        item.choices = choices
+        for row in item.rows:
+            self._overflow_list.remove(row)
+        item.rows.clear()
+        item.row = None
+        item.row_label = None
+        item.row_button = None
+        self._create_row(item)
+        if item in self._overflowed:
+            for row in item.rows:
+                row.set_visible(True)
+        self.queue_resize()
 
     def _on_row_clicked(self, _button):
         self.overflow_popover.popdown()
@@ -207,7 +268,17 @@ class OverflowBar(Gtk.Widget):
                 span = sum(widths[id(item)] for item in selected)
                 if len(selected) > 1:
                     span += (len(selected) - 1) * self._spacing
-                if span + self._spacing + ov_width <= width:
+                selected_set = {id(item) for item in selected}
+                has_overflow = any(
+                    id(item) not in selected_set and not item.is_separator
+                    for item in items
+                )
+                required = span
+                if has_overflow:
+                    if selected:
+                        required += self._spacing
+                    required += ov_width
+                if required <= width:
                     break
                 drop_index = min(
                     range(len(selected)),
@@ -245,9 +316,7 @@ class OverflowBar(Gtk.Widget):
             ov_width, _, _, _ = self.overflow_button.measure(
                 Gtk.Orientation.HORIZONTAL, height
             )
-            transform = Gsk.Transform().translate(
-                Graphene.Point().init(x, 0)
-            )
+            transform = Gsk.Transform().translate(Graphene.Point().init(x, 0))
             self.overflow_button.allocate(
                 ov_width, height, baseline, transform
             )
@@ -262,7 +331,7 @@ class OverflowBar(Gtk.Widget):
         self._overflowed = list(items)
         overflow_set = {id(item) for item in self._overflowed}
         for item in self._items:
-            if item.row is not None:
-                item.row.set_visible(id(item) in overflow_set)
+            for row in item.rows:
+                row.set_visible(id(item) in overflow_set)
         for item in self._overflowed:
             self._sync_row_label(item)

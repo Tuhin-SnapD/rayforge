@@ -170,9 +170,7 @@ class MainToolbar(OverflowBar):
         self.append(
             self.arrange_menu_button,
             priority=55,
-            icon_name="align-horizontal-center-symbolic",
-            action_name="win.align-h-center",
-            label_source=self.arrange_menu_button.main_button,
+            choices=self.arrange_actions,
         )
 
         # Tabbing buttons (Split Dropdown)
@@ -193,9 +191,7 @@ class MainToolbar(OverflowBar):
         self.append(
             self.tab_menu_button,
             priority=50,
-            icon_name="tabs-equidistant-symbolic",
-            action_name="win.add-tabs-equidistant",
-            label_source=self.tab_menu_button.main_button,
+            choices=tab_actions,
         )
 
         # Control buttons: home, send, pause, stop
@@ -239,9 +235,7 @@ class MainToolbar(OverflowBar):
         self.append(
             self.frame_menu_button,
             priority=90,
-            icon_name="frame-symbolic",
-            action_name="win.machine-frame",
-            label_source=self.frame_menu_button.main_button,
+            choices=frame_actions,
         )
 
         self.send_button = Gtk.Button(child=get_icon("send-symbolic"))
@@ -404,6 +398,7 @@ class MainToolbar(OverflowBar):
         """Handle action registry changes by refreshing arrange menu."""
         self.arrange_actions = self._build_arrange_actions()
         self.arrange_menu_button.update_actions(self.arrange_actions)
+        self.set_choices(self.arrange_menu_button, self.arrange_actions)
 
     def _on_focus_toggled(self, button: Gtk.ToggleButton):
         """Callback to update the focus icon when the button's
