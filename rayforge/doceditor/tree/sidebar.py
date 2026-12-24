@@ -31,15 +31,20 @@ if TYPE_CHECKING:
     from ...doceditor.editor import DocEditor
 
 
-class Sidebar(Gtk.Box):
+class Sidebar(Gtk.Widget):
     """The document tree with stock, parts, setups, and operations.
 
     Model edits go through the editor's undoable commands; the current
     selection is reported as a list of items via :attr:`item_selected`.
     """
 
+    _MIN_WIDTH = 160
+    _NATURAL_WIDTH = 240
+
     def __init__(self, editor: DocEditor):
-        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        super().__init__()
+        self._container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._container.set_parent(self)
         self.editor = editor
         self.item_selected = Signal()
         self.item_hovered = Signal()
@@ -53,9 +58,14 @@ class Sidebar(Gtk.Box):
         self._selected_ops_target: (
             tuple[Workflow, Step | None, DocItem] | None
         ) = None
+        self._paned: Gtk.Paned | None = None
+        self._paned_position_handler = 0
+        self._paned_max_position_handler = 0
+        self._desired_width = 0
+        self.connect("notify::parent", self._on_parent_changed)
 
         self.tree = DocumentTree()
-        self.append(self.tree)
+        self._container.append(self.tree)
 
         self.tree.add_requested.connect(self._on_section_add_requested)
         self.tree.selection_changed.connect(self._on_selection_changed)
@@ -109,7 +119,83 @@ class Sidebar(Gtk.Box):
             self._on_setup_delete_requested
         )
 
-        self.set_size_request(240, -1)
+    def do_get_request_mode(self):
+        return self._container.get_request_mode()
+
+    def do_measure(self, orientation, for_size):
+        minimum, natural, min_baseline, nat_baseline = self._container.measure(
+            orientation, for_size
+        )
+        if orientation == Gtk.Orientation.HORIZONTAL:
+            minimum = max(minimum, self._MIN_WIDTH)
+            natural = max(natural, self._NATURAL_WIDTH)
+        return minimum, natural, min_baseline, nat_baseline
+
+    def do_size_allocate(self, width, height, baseline):
+        self._container.allocate(width, height, baseline, None)
+
+    def do_snapshot(self, snapshot):
+        self.snapshot_child(self._container, snapshot)
+
+    def do_dispose(self):
+        if self._container.get_parent() is not None:
+            self._container.unparent()
+
+    @property
+    def desired_width(self) -> int:
+        """The width the user wants, even while the paned squeezes it."""
+        return self._desired_width
+
+    def set_desired_width(self, width: int):
+        """Remember the width to restore when space becomes available."""
+        if width > 0:
+            self._desired_width = width
+
+    def _on_parent_changed(self, *_args):
+        parent = self.get_parent()
+        if parent is self._paned:
+            return
+        if self._paned is not None:
+            if self._paned_position_handler:
+                self._paned.disconnect(self._paned_position_handler)
+            if self._paned_max_position_handler:
+                self._paned.disconnect(self._paned_max_position_handler)
+        self._paned = parent if isinstance(parent, Gtk.Paned) else None
+        self._paned_position_handler = 0
+        self._paned_max_position_handler = 0
+        if self._paned is None:
+            return
+        self._paned.set_shrink_start_child(True)
+        self._paned_position_handler = self._paned.connect(
+            "notify::position", self._on_paned_position_changed
+        )
+        self._paned_max_position_handler = self._paned.connect(
+            "notify::max-position", self._on_paned_max_position_changed
+        )
+
+    def _on_paned_position_changed(self, paned, _pspec):
+        if not self.get_visible():
+            return
+        position = paned.get_position()
+        if position <= 0:
+            return
+        max_position = paned.get_property("max-position")
+        if max_position is not None and position >= max_position:
+            return
+        self._desired_width = position
+
+    def _on_paned_max_position_changed(self, paned, _pspec):
+        if not self.get_visible():
+            return
+        wanted = self._desired_width
+        max_position = paned.get_property("max-position")
+        if (
+            wanted > 0
+            and max_position is not None
+            and max_position > 0
+            and paned.get_position() < min(wanted, max_position)
+        ):
+            paned.set_position(min(wanted, max_position))
 
     # ── Document ──────────────────────────────────────────────────
 

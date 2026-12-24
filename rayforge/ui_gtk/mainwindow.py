@@ -2013,6 +2013,7 @@ class MainWindow(Adw.ApplicationWindow):
     def _restore_sidebar_width(self) -> bool:
         width = get_context().config.sidebar_width
         if width > 0:
+            self.sidebar.set_desired_width(width)
             self.content_paned.set_position(width)
         return GLib.SOURCE_REMOVE
 
@@ -2087,9 +2088,10 @@ class MainWindow(Adw.ApplicationWindow):
     def _save_sidebar_width(self) -> bool:
         self._sidebar_width_timeout_id = None
         if self.sidebar.get_visible():
-            get_context().config.set_sidebar_width(
-                self.content_paned.get_position()
-            )
+            width = self.sidebar.desired_width
+            if width <= 0:
+                width = self.content_paned.get_position()
+            get_context().config.set_sidebar_width(width)
         return GLib.SOURCE_REMOVE
 
     def on_config_changed(self, sender, **kwargs):
